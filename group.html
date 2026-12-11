@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The room's PITCH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, for a projector; the group, never a person
+   IDEA the scorecard's five letter tiles, now filled with the room's average
+   PICTURE five huge tiles that fill as answers arrive
+   COLOUR white, navy #16213e, orange #f26b2a, Baltic blue #0a5c8a
+   TYPE Outfit 800 letters, Outfit 400 text
+   LAYOUT title and count on top, tiles full width, bands below */
+:root{color-scheme:light;--ink:#16213e;--mute:#6b7085;--soft:#f5f5f7;--line:#e6e7ee;--or:#f26b2a;--sea:#0a5c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 Outfit,system-ui,sans-serif}
+.wrap{max-width:1300px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 28px;font-size:clamp(18px,2vw,24px)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,20px)}
+.tile{position:relative;border-radius:22px;background:var(--soft);aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line)}
+.fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#ff8a4c,var(--or));transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.tile b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(48px,12vw,150px);font-weight:800}
+.tile small{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-weight:600;font-size:clamp(13px,1.6vw,20px)}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.bands div{background:var(--soft);border-radius:16px;padding:14px 16px}
+.bands b{display:block;font-size:clamp(26px,3vw,40px)}
+.wait{font-size:clamp(20px,2.4vw,30px);color:var(--mute);margin:30px 0}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The room's PITCH</h1>
+  <p class="sub" id="sub">Waiting for answers...</p>
+  <div class="board" id="board"></div>
+  <p class="wait" id="wait"></p>
+  <div class="bands" id="bands"></div>
+</div>
+<script>
+{
+const ENDPOINT = location.hostname === "localhost" ? "/mock" : "APPS_SCRIPT_URL";
+const q = new URLSearchParams(location.search);
+const KEY = q.get("key") || "", COHORT = q.get("c") || "abo-2026-12";
+const A = [["P","Point"],["I","Interest"],["T","Trust"],["C","Crew"],["H","Heading"]];
+const B = ["Alongside","Under way","On course","Full ahead"];
+const $ = id => document.getElementById(id);
+$("board").innerHTML = A.map(a=>`<div class="tile"><div class="fill" id="f${a[0]}"></div><b>${a[0]}</b><small id="s${a[0]}">${a[1]}</small></div>`).join("");
+async function load(){
+  try{
+    const r = await fetch(ENDPOINT+"?action=group&scorecard_id=pitch-shipping&cohort="+encodeURIComponent(COHORT)+"&key="+encodeURIComponent(KEY));
+    const g = await r.json();
+    if (!g.ok){ $("sub").textContent = "Can't load: " + (g.error || "error"); return; }
+    $("sub").textContent = g.count + (g.count === 1 ? " person has" : " people have") + " shared their answers. Group average, no names.";
+    if (!g.areas){ $("wait").textContent = "The picture appears once " + g.min + " people have shared."; $("bands").innerHTML = ""; return; }
+    $("wait").textContent = "";
+    A.forEach(a=>{ const v = g.areas[a[0]]; $("f"+a[0]).style.height = (v/4*100)+"%"; $("s"+a[0]).textContent = a[1]+" "+v.toFixed(1)+" / 4"; });
+    $("bands").innerHTML = B.map(b=>`<div><b>${Number(g.bands[b]||0)}</b>${b}</div>`).join("");
+  }catch(e){ $("sub").textContent = "No connection. Retrying..."; }
+}
+load(); setInterval(load, 10000);
+}
+</script>
+</body>
+</html>

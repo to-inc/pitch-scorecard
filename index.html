@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The PITCH Scorecard</title>
+<meta name="claude:search" content="A readiness check for people in shipping who need a yes for a new idea at work: pick your role, write the one thing you want a yes for, then 16 yes or no statements and 4 work situations across Point, Interest, Trust, Crew and Heading. Five letters fill as you answer, and a private result shows your band, strongest and weakest area and one tip for your role. Made for the Åbo Akademi Shipping Diploma session.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, respectful, senior; a readiness check for your May case, never a test
+   IDEA a bridge console: five channels, P I T C H, that light up as you answer
+   PICTURE five tall letter tiles whose orange fill rises with each good answer
+   COLOUR white ground, ink navy #16213e, Science Pitchers orange #f26b2a, Baltic blue #0a5c8a support
+   TYPE Outfit 800 for letters and titles, Outfit 400 for text
+   LAYOUT laptop: title row, letter board full width, card under it; phone: same order, stacked */
+:root{color-scheme:light;--bg:#fff;--soft:#f5f5f7;--card:#fff;--ink:#16213e;--mute:#6b7085;--line:#e6e7ee;--or:#f26b2a;--orS:#fde9de;--sea:#0a5c8a;--seaS:#e8f1f7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,-apple-system,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 56px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:24px}
+.brand{font-weight:700;font-size:14px;color:var(--sea);margin:0 0 8px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+.lede{color:var(--mute);margin:8px 0 0;max-width:56ch}
+.count{font-weight:600;color:var(--mute);white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,14px);margin-bottom:22px}
+.tile{position:relative;border-radius:18px;background:var(--soft);aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);transition:box-shadow .3s}
+.tile.on{box-shadow:0 0 0 3px var(--or)}
+.fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#ff8a4c,var(--or));transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.tile b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,10vw,104px);font-weight:800;line-height:1}
+.tile b span{color:var(--ink)}
+.tile.full b span{color:#fff}
+.tile small{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:clamp(11px,1.6vw,14px);font-weight:600;color:var(--mute)}
+.tile.some small{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,40px);box-shadow:0 1px 2px rgba(22,33,62,.05),0 14px 40px rgba(22,33,62,.07)}
+.area{font-weight:600;color:var(--or);margin:0 0 6px;font-size:15px}
+.q{font-size:clamp(22px,3.2vw,30px);line-height:1.22;font-weight:600;margin:0 0 24px;letter-spacing:-.01em;text-wrap:balance;min-height:2.4em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+button,.cta{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.yes{background:var(--or);color:#fff;min-width:140px}
+.no{background:var(--orS);color:var(--ink);min-width:140px}
+.ghost{background:transparent;color:var(--mute);padding:0 12px}
+button:focus-visible,.cta:focus-visible,.opt:focus-visible,.role:focus-visible,textarea:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+button:hover{filter:brightness(1.05)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:22px}
+.role,.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;min-height:52px;transition:border-color .2s,background .2s;font-size:16px;line-height:1.35}
+.role b{display:block;font-size:17px}.role span{color:var(--mute);font-size:14px}
+.role:hover,.opt:hover{border-color:var(--or)}
+.role.pick{border-color:var(--or);background:var(--orS)}
+.opts{display:grid;gap:10px;margin-bottom:6px}
+label.l{display:block;font-weight:600;margin:4px 0 8px}
+textarea{width:100%;font:17px/1.45 Outfit,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;resize:vertical;min-height:84px;color:var(--ink)}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:26px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
+.hint{font-size:14px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+.res h2{font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-.03em;margin:0 0 6px;font-weight:800}
+.res .score{font-size:20px;font-weight:600;color:var(--mute);margin:0 0 18px}
+.res p{max-width:62ch}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:22px 0}
+.ladder div{border-radius:12px;padding:10px 12px;background:var(--soft);font-size:14px;color:var(--mute)}
+.ladder div b{display:block;color:var(--ink);font-size:15px}
+.ladder .me{background:var(--sea);color:#fff}.ladder .me b{color:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.two div{border-radius:16px;padding:16px 18px;background:var(--soft)}
+.two h3{margin:0 0 4px;font-size:16px}
+.two p{margin:0;color:var(--mute);font-size:16px}
+.promise{background:var(--seaS);border-radius:16px;padding:16px 18px;margin:0 0 22px}
+.promise b{color:var(--sea)}
+.mine{border-left:4px solid var(--or);padding:4px 0 4px 14px;margin:0 0 22px;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta{background:var(--ink);color:#fff}
+input.name{width:100%;font:17px Outfit,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;color:var(--ink);margin-bottom:16px}
+.priv{font-size:14px;color:var(--mute);background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 20px}
+.trap{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.sent{font-size:14px;font-weight:600;margin:0 0 14px}.sent.ok{color:#1f7a4d}.sent.wait{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:28px;max-width:72ch}
+.note a{color:var(--or)}
+@media(max-width:600px){.tile{border-radius:12px}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.yes,.no{flex:1}}
+@media(prefers-reduced-motion:reduce){.fill,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <p class="brand">Science Pitchers · Shipping Diploma, Åbo Akademi</p>
+      <h1>Will they say yes to your idea?</h1>
+      <p class="lede">A readiness check for your May case. About 6 minutes. Answer for how you work today, not how you plan to. Your answers stay on this page.</p>
+    </div>
+    <div class="count" id="count">Start</div>
+  </div>
+
+  <div class="board" id="board" aria-label="Your PITCH board"></div>
+
+  <section class="card" id="intro">
+    <p class="area">Before you start</p>
+    <p class="q" style="min-height:0">Which is closest to your work today?</p>
+    <div class="roles" id="roles"></div>
+    <label class="l" for="yes">Communication is about influence. What do you want people to say yes to? <span style="font-weight:400;color:var(--mute)">(one sentence, optional)</span></label>
+    <textarea id="yes" placeholder="For example: I want my boss to try tablet checklists on one ship from March."></textarea>
+    <div class="row" style="margin-top:18px"><button class="yes" id="bStart" disabled style="opacity:.5">Start</button></div>
+  </section>
+
+  <section class="card hide" id="ask" aria-live="polite">
+    <p class="area" id="area"></p>
+    <p class="q" id="q"></p>
+    <div class="btns" id="yn">
+      <button class="yes" id="bYes">Yes</button>
+      <button class="no" id="bNo">Not yet</button>
+    </div>
+    <div class="opts hide" id="opts"></div>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="bBack">Back</button></div>
+    <div class="bar"><i id="prog"></i></div>
+    <p class="hint" id="hint">Keys: Y for yes, N for not yet.</p>
+  </section>
+
+  <section class="card hide" id="share" aria-live="polite">
+    <p class="area">Almost there</p>
+    <p class="q" style="min-height:0">Share your answers with Tarek?</p>
+    <p class="priv">Your answers go to Tarek Omran only, so he can shape Tuesday's session around the group. Åbo Akademi and your employer see only the group average, never your answers. Answers are stored in Google Workspace and deleted by 31 March 2027. To delete yours sooner, send your reference code to consult@tarekomran.com. Please don't name colleagues or customers in the text boxes.</p>
+    <label class="l" for="fname">First name <span style="font-weight:400;color:var(--mute)">(optional, only Tarek sees it)</span></label>
+    <input class="name" id="fname" maxlength="40" autocomplete="given-name">
+    <div class="trap" aria-hidden="true"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="btns">
+      <button class="yes" id="bShare">Share with Tarek and see my result</button>
+      <button class="no" id="bSkip">See my result without sharing</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="bBack2">Back</button></div>
+  </section>
+
+  <section class="card res hide" id="res" aria-live="polite">
+    <p class="area">Your readiness</p>
+    <h2 id="tier"></h2>
+    <p class="score" id="score"></p>
+    <p class="sent hide" id="sent"></p>
+    <p id="tierText"></p>
+    <p style="color:var(--mute)">Most experienced leaders land in Under way. The session is built for that.</p>
+    <div class="ladder" id="ladder"></div>
+    <div class="two">
+      <div><h3 id="bestH"></h3><p id="bestP"></p></div>
+      <div><h3 id="workH"></h3><p id="workP"></p></div>
+    </div>
+    <div class="promise" id="promise"></div>
+    <p class="mine hide" id="mine"></p>
+    <label class="l" for="one">What's the one thing you want to get out of Tuesday?</label>
+    <textarea id="one" placeholder="Write it down now. We'll come back to it at the end of the afternoon." ></textarea>
+    <div class="row" style="margin:10px 0 22px"><button class="no" id="bWish">Save for Tuesday</button><span class="sent hide" id="wishMsg" style="margin:0"></span></div>
+    <div class="row">
+      <button class="no" id="bCopy">Copy my result</button>
+      <button class="ghost" id="bAgain">Start again</button>
+    </div>
+  </section>
+
+  <p class="note">Science Pitchers · PITCH readiness check for the Åbo Akademi Shipping Diploma, 15 Dec 2026. Data controller: Science Pitchers, Tarek Omran Oy (3098262-3), consult@tarekomran.com.</p>
+</div>
+
+<script>
+{
+const R = [
+  {n:"Master Ashore", d:"Came ashore from the bridge; now help run the organisation", p:"On board, your word was enough. Ashore, get the same result without the rank."},
+  {n:"People and Crew", d:"HR, crewing, leadership on board", p:"Make captains want what you're bringing them."},
+  {n:"Commercial", d:"Freight, sales, chartering, customers", p:"Bring your colleagues with you, not only your customers."},
+  {n:"Operations", d:"Fleet, port, daily running of the ships", p:"Roll out a change the crew asks for, and get the budget to do it."},
+  {n:"Technical and Strategy", d:"Shipyard, newbuilds, long-term plans", p:"Make a decision for a ship that sails until 2050 clear in three minutes."}
+];
+const A = [
+  {k:"P", n:"Point", tip:"Write your idea as one sentence a new colleague from another department would understand. Read it aloud. If you need a breath in the middle, cut again."},
+  {k:"I", n:"Interest", tip:"Before your next meeting, write down the one thing this listener worries about most, and open with that. For the hardest part of your idea, find a comparison from their world: \"it works like...\"."},
+  {k:"T", n:"Trust", tip:"Put one number on it (euros or hours saved, or the cost of a one-ship trial) and one real event from your own ship or route, told as a short story: where we were, what went wrong, what changed."},
+  {k:"C", n:"Crew", tip:"Find the person most likely to resist quietly and talk to them one to one first. When they object, ask a question before you answer."},
+  {k:"H", n:"Heading", tip:"End with one specific request: a decision, a name and a date. Ask for a small first step (one ship, one route, one month), not everything."}
+];
+// [area, text] for yes/no; [area, text, options, index of the good option] for situations
+const Q = [
+  [0,"I can say my capstone idea in one sentence someone outside my department would understand."],
+  [0,"When I get the floor in a meeting, I give my conclusion first and the background after."],
+  [0,"If my 20 minutes are cut to 3, I know exactly what I keep."],
+  [0,"Your managing director, at the coffee machine: \"So what's this diploma project of yours about?\" You:",
+    ["Explain how the project started.","Say what it changes for the company in one sentence, and offer ten minutes later this week.","Say it's still early days.","Describe the technology behind it."],1],
+  [1,"Before an important meeting, I write down what the other side cares about most."],
+  [1,"For the same idea, I open differently for my boss than for the crew."],
+  [1,"When an idea is hard to grasp, I compare it to something the listener already knows from their own work or daily life."],
+  [1,"You explain data-based freight pricing to a sales colleague who trusts his own feel for the market. Your opening line:",
+    ["\"The model uses historical bookings and demand curves.\"","\"Management wants us all to price the same way.\"","\"It works like airline seats: same seat, but the price follows demand. We'd do that for lane metres, and you still make the final call.\"","\"The data shows we lose money the way we do it now.\""],2],
+  [2,"I know roughly what my idea costs and saves, in euros or hours."],
+  [2,"I have one real event from our own ship, route or customer that shows the problem my project solves."],
+  [2,"When I use an example like that, I tell it as a short story (where we were, what went wrong, what changed, how it ended), not only as a number."],
+  [2,"The steering group gives you three minutes. The first question: \"What will it cost?\" You:",
+    ["Say it's too early to say.","Walk them through the full budget sheet.","Give a range, what drives it, and what a small trial would cost.","Say the benefits matter more than the cost."],2],
+  [3,"In the last month I changed a plan because of something a more junior person said."],
+  [3,"When someone objects, I ask a question before I answer."],
+  [3,"I know who will quietly resist my idea, and I've talked to them one to one."],
+  [3,"You bring tablets for car-deck checklists. The bosun says: \"So, more work for us again.\" You:",
+    ["Explain that the company requires it.","Show the dashboard management will get.","Promise good training.","Show which of his three paper forms disappears tomorrow, and ask what else annoys him."],3],
+  [4,"My presentations end with a specific request: a decision, a person, a date."],
+  [4,"I ask for a small first step (one ship, one route, one month) rather than everything at once."],
+  [4,"After my last presentation, something actually happened within two weeks because of it."],
+  [4,"At an industry working group you propose a common standard. Peers nod; the chair says \"Good, let's move on.\" You:",
+    ["Ask two named companies to test it with you and report back at the next meeting.","Thank them.","Send your slides afterwards.","Raise it again next year."],0]
+];
+const T = [
+  {n:"Alongside", min:0, t:"Your idea is sound, but it's still tied to the quay: people don't yet know what you want from them. Start with Point and Heading, and the rest gets easier."},
+  {n:"Under way", min:8, t:"You're moving, but the listener still sets the course. A few deliberate changes, starting with your lowest area below, will move your May case further than more polishing."},
+  {n:"On course", min:13, t:"People follow you and know what you're asking. What's left is sharpening for your hardest audience, usually the money or the crew."},
+  {n:"Full ahead", min:17, t:"You get decisions. Use Tuesday to stress-test your May case against the toughest questions, and help a colleague get there too."}
+];
+const N = Q.length, PER = 4;
+const SCORECARD = "pitch-shipping", VERSION = "2026-12-11";
+const ENDPOINT = location.hostname === "localhost" ? "/mock" : "APPS_SCRIPT_URL";
+const COHORT = new URLSearchParams(location.search).get("c") || "abo-2026-12";
+const SID = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).toLowerCase();
+const REF = SID.replace(/-/g, "").slice(0, 6).toUpperCase();
+const STARTED = new Date().toISOString();
+let consent = "no";
+// Unsent payloads wait in this browser and retry, so a weak signal never loses answers.
+const OUTBOX = "pitchOutbox";
+function box(){ try { return JSON.parse(localStorage.getItem(OUTBOX) || "[]"); } catch(e){ return []; } }
+function saveBox(b){ try { localStorage.setItem(OUTBOX, JSON.stringify(b)); } catch(e){} }
+async function post(data){
+  const r = await fetch(ENDPOINT, {method:"POST", body: JSON.stringify(data)});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || "not ok");
+}
+async function flush(){
+  let b = box(), left = [];
+  for (const d of b){ try { await post(d); } catch(e){ left.push(d); } }
+  saveBox(left); return left.length === 0;
+}
+async function send(data, el, okText){
+  saveBox(box().concat([data]));
+  el.classList.remove("hide","ok"); el.classList.add("wait"); el.textContent = "Sending...";
+  for (let t = 0; t < 3; t++){
+    if (await flush()){ el.classList.replace("wait","ok"); el.textContent = okText; return; }
+    await new Promise(r => setTimeout(r, 1500 * (t + 1)));
+  }
+  el.textContent = "Not sent yet. It will retry next time you open this page.";
+}
+flush();
+const $ = id => document.getElementById(id);
+let ans = [], raw = [], i = 0, role = -1, summary = () => "";
+
+$("board").innerHTML = A.map((a,j)=>`<div class="tile" id="t${j}"><div class="fill"></div><b><span>${a.k}</span></b><small>${a.n}</small></div>`).join("");
+$("roles").innerHTML = R.map((r,j)=>`<button class="role" data-j="${j}"><b>${r.n}</b><span>${r.d}</span></button>`).join("");
+$("roles").addEventListener("click", e=>{
+  const b=e.target.closest(".role"); if(!b) return;
+  role=+b.dataset.j;
+  document.querySelectorAll(".role").forEach(x=>x.classList.toggle("pick", x===b));
+  $("bStart").disabled=false; $("bStart").style.opacity=1;
+});
+$("bStart").addEventListener("click", ()=>{ $("intro").classList.add("hide"); show(); });
+
+function per(){ const s=[0,0,0,0,0]; ans.forEach((v,j)=>{ if(v) s[Q[j][0]]++; }); return s; }
+function paint(){
+  const s = per();
+  A.forEach((a,j)=>{
+    const t = $("t"+j);
+    t.querySelector(".fill").style.height = (s[j]/PER*100)+"%";
+    t.classList.toggle("some", s[j]>=1);
+    t.classList.toggle("full", s[j]===PER);
+    t.classList.toggle("on", i<N && role>=0 && $("intro").classList.contains("hide") && Q[i][0]===j);
+  });
+}
+function show(){
+  paint();
+  $("prog").style.width = (i/N*100)+"%";
+  if (i >= N) return askShare();
+  $("ask").classList.remove("hide"); $("res").classList.add("hide");
+  $("count").textContent = (i+1)+" of "+N;
+  const q = Q[i], sit = q.length>2;
+  $("area").textContent = A[q[0]].k+" · "+A[q[0]].n+(sit?" · situation":"");
+  $("q").textContent = q[1];
+  $("yn").classList.toggle("hide", sit);
+  $("opts").classList.toggle("hide", !sit);
+  $("hint").textContent = sit ? "Pick what you would most likely do, not the textbook answer." : "Keys: Y for yes, N for not yet.";
+  if (sit) $("opts").innerHTML = q[2].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("");
+}
+function answer(v){ if (i>=N) return; ans[i]=v; i++; show(); }
+$("opts").addEventListener("click", e=>{ const b=e.target.closest(".opt"); if(!b) return; raw[i] = "abcd"[+b.dataset.j]; answer(+b.dataset.j===Q[i][3]); });
+function askShare(){
+  $("ask").classList.add("hide"); $("share").classList.remove("hide"); $("count").textContent = "Done";
+}
+$("bBack2").addEventListener("click", ()=>{ $("share").classList.add("hide"); i--; ans.length = i; show(); });
+$("bSkip").addEventListener("click", ()=>{ consent = "no"; $("share").classList.add("hide"); result(); });
+$("bShare").addEventListener("click", ()=>{ consent = "yes"; $("share").classList.add("hide"); result(); });
+function tierOf(n){ return T.filter(t=>n>=t.min).pop(); }
+function result(){
+  const s = per(), tot = s.reduce((a,b)=>a+b,0), tr = tierOf(tot);
+  $("ask").classList.add("hide"); $("res").classList.remove("hide");
+  $("count").textContent = "Done";
+  $("tier").textContent = tr.n;
+  $("score").textContent = tot+" of "+N+" · "+R[role].n;
+  $("tierText").textContent = tr.t;
+  $("ladder").innerHTML = T.map((t,j)=>`<div class="${t===tr?"me":""}"><b>${t.n}</b>${t.min} to ${j<3?T[j+1].min-1:N}</div>`).join("");
+  const order = s.map((v,j)=>[v,j]);
+  const best = order.slice().sort((a,b)=>b[0]-a[0]||a[1]-b[1])[0];
+  const work = order.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0];
+  $("bestH").textContent = "Strongest: "+A[best[1]].n+" ("+best[0]+" of "+PER+")";
+  $("bestP").textContent = best[0] ? "Use it on purpose: let it carry the weaker parts of your case." : "No area stands out yet, so every change from here counts.";
+  $("workH").textContent = "Your focus on Tuesday: "+A[work[1]].n+" ("+work[0]+" of "+PER+")";
+  $("workP").textContent = work[0]===PER ? "Every area is full. Bring your hardest question to the session." : A[work[1]].tip;
+  $("promise").innerHTML = "";
+  const b=document.createElement("b"); b.textContent="For you as "+R[role].n+": "; $("promise").append(b, R[role].p);
+  const mine = $("yes").value.trim();
+  $("mine").classList.toggle("hide", !mine);
+  $("mine").textContent = mine ? "Your sentence today: “"+mine+"” On Tuesday you'll rewrite it and compare." : "";
+  if (consent === "yes") sendResult(s, tot, tr, best, work, mine);
+  summary = () => "PITCH readiness check: "+tr.n+", "+tot+"/"+N+" ("+R[role].n+"). "+A.map((a,j)=>a.n+" "+s[j]+"/"+PER).join(", ")+"."+(mine?" My yes: "+mine:"")+($("one").value.trim()?" One thing I want from Tuesday: "+$("one").value.trim():"");
+}
+function sendResult(s, tot, tr, best, work, mine){
+  const d = {action:"submit", scorecard_id:SCORECARD, scorecard_version:VERSION, cohort:COHORT, submission_id:SID, ref_code:REF,
+    website:$("website").value, consent_share:"yes", consent_text_version:"2026-12-11", is_test: COHORT === "test" ? "yes" : "no",
+    started_at:STARTED, duration_sec:Math.round((Date.now() - Date.parse(STARTED)) / 1000),
+    first_name:$("fname").value.trim(), role:R[role].n, yes_goal:mine,
+    total:tot, band:tr.n, strongest:A[best[1]].n, weakest:A[work[1]].n};
+  A.forEach((a,j)=>{ d["score_"+a.k] = s[j]; });
+  Q.forEach((q,j)=>{ const k = String(j+1).padStart(2,"0");
+    d["q"+k] = q.length > 2 ? raw[j] : (ans[j] ? "yes" : "no"); d["p"+k] = ans[j] ? 1 : 0; });
+  send(d, $("sent"), "Sent to Tarek. Your reference: " + REF);
+}
+$("bWish").addEventListener("click", ()=>{
+  const w = $("one").value.trim(); if (!w) return;
+  if (consent !== "yes"){ $("wishMsg").classList.remove("hide"); $("wishMsg").textContent = "Kept on this page only (you chose not to share)."; return; }
+  send({action:"update", scorecard_id:SCORECARD, cohort:COHORT, submission_id:SID, tuesday_wish:w}, $("wishMsg"), "Saved.");
+});
+$("bYes").addEventListener("click",()=>answer(true));
+$("bNo").addEventListener("click",()=>answer(false));
+$("bBack").addEventListener("click",()=>{
+  if(i>0){ i--; ans.length=i; show(); }
+  else { $("ask").classList.add("hide"); $("intro").classList.remove("hide"); $("count").textContent="Start"; paint(); }
+});
+$("bAgain").addEventListener("click",()=>{ location.reload(); return; ans=[]; i=0; $("res").classList.add("hide"); $("intro").classList.remove("hide"); $("count").textContent="Start"; paint(); $("prog").style.width="0"; });
+$("bCopy").addEventListener("click", async e=>{
+  const b=e.currentTarget;
+  try{ await navigator.clipboard.writeText(summary()); b.textContent="Copied"; }catch(err){ b.textContent="Copy failed"; }
+  setTimeout(()=>b.textContent="Copy my result",1600);
+});
+document.addEventListener("keydown",e=>{
+  if (e.target.tagName==="BUTTON" && (e.key===" "||e.key==="Enter")) return;
+  if (e.target.tagName==="TEXTAREA" || $("ask").classList.contains("hide") || $("yn").classList.contains("hide")) return;
+  if (e.key==="y"||e.key==="Y") answer(true);
+  if (e.key==="n"||e.key==="N") answer(false);
+});
+paint();
+}
+</script>
+</body>
+</html>
