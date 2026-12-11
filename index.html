@@ -208,7 +208,7 @@ const T = [
 ];
 const N = Q.length, PER = 4;
 const SCORECARD = "pitch-shipping", VERSION = "2026-12-11";
-const ENDPOINT = location.hostname === "localhost" ? "/mock" : "APPS_SCRIPT_URL";
+const ENDPOINT = location.hostname === "localhost" ? "/mock" : "https://script.google.com/macros/s/AKfycbxE3dDZr6O8pGPf8sHQrhwQ3quIv71pxq9aKNurulFO1vfJv5rvuDgygDxoaT1jVx8w/exec";
 const COHORT = new URLSearchParams(location.search).get("c") || "abo-2026-12";
 const SID = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).toLowerCase();
 const REF = SID.replace(/-/g, "").slice(0, 6).toUpperCase();

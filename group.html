@@ -41,7 +41,7 @@ h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:0 0 6px;font-weight:80
 </div>
 <script>
 {
-const ENDPOINT = location.hostname === "localhost" ? "/mock" : "APPS_SCRIPT_URL";
+const ENDPOINT = location.hostname === "localhost" ? "/mock" : "https://script.google.com/macros/s/AKfycbxE3dDZr6O8pGPf8sHQrhwQ3quIv71pxq9aKNurulFO1vfJv5rvuDgygDxoaT1jVx8w/exec";
 const q = new URLSearchParams(location.search);
 const KEY = q.get("key") || "", COHORT = q.get("c") || "abo-2026-12";
 const A = [["P","Point"],["I","Interest"],["T","Trust"],["C","Crew"],["H","Heading"]];
