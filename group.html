@@ -44,7 +44,7 @@ h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:0 0 6px;font-weight:80
 const ENDPOINT = location.hostname === "localhost" ? "/mock" : "https://script.google.com/macros/s/AKfycbxE3dDZr6O8pGPf8sHQrhwQ3quIv71pxq9aKNurulFO1vfJv5rvuDgygDxoaT1jVx8w/exec";
 const q = new URLSearchParams(location.search);
 const KEY = q.get("key") || "", COHORT = q.get("c") || "abo-2026-12";
-const A = [["P","Point"],["I","Interest"],["T","Trust"],["C","Crew"],["H","Heading"]];
+const A = [["P","Presence"],["I","Insight"],["T","Translation"],["C","Captivate"],["H","Humanize"]];
 const B = ["Alongside","Under way","On course","Full ahead"];
 const $ = id => document.getElementById(id);
 $("board").innerHTML = A.map(a=>`<div class="tile"><div class="fill" id="f${a[0]}"></div><b>${a[0]}</b><small id="s${a[0]}">${a[1]}</small></div>`).join("");
@@ -56,7 +56,7 @@ async function load(){
     $("sub").textContent = g.count + (g.count === 1 ? " person has" : " people have") + " shared their answers. Group average, no names.";
     if (!g.areas){ $("wait").textContent = "The picture appears once " + g.min + " people have shared."; $("bands").innerHTML = ""; return; }
     $("wait").textContent = "";
-    A.forEach(a=>{ const v = g.areas[a[0]]; $("f"+a[0]).style.height = (v/4*100)+"%"; $("s"+a[0]).textContent = a[1]+" "+v.toFixed(1)+" / 4"; });
+    A.forEach(a=>{ const v = g.areas[a[0]]; $("f"+a[0]).style.height = (v/3*100)+"%"; $("s"+a[0]).textContent = a[1]+" "+v.toFixed(1)+" / 3"; });
     $("bands").innerHTML = B.map(b=>`<div><b>${Number(g.bands[b]||0)}</b>${b}</div>`).join("");
   }catch(e){ $("sub").textContent = "No connection. Retrying..."; }
 }

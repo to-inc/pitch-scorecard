@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The PITCH Scorecard</title>
-<meta name="claude:search" content="A readiness check for people in shipping who need a yes for a new idea at work: pick your role, write the one thing you want a yes for, then 16 yes or no statements and 4 work situations across Point, Interest, Trust, Crew and Heading. Five letters fill as you answer, and a private result shows your band, strongest and weakest area and one tip for your role. Made for the Åbo Akademi Shipping Diploma session.">
+<meta name="claude:search" content="A short readiness check for people in shipping who need a yes for an idea at work: pick your role, then answer 15 yes or not yet statements across Presence, Insight, Translation, Captivate and Humanize. Five letters fill as you answer, and the result shows your level, strongest area and one tip. Made for the Åbo Akademi Shipping Diploma session.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -87,7 +87,7 @@ input.name{width:100%;font:17px Outfit,system-ui,sans-serif;border:1.5px solid v
     <div>
       <p class="brand">Science Pitchers · Shipping Diploma, Åbo Akademi</p>
       <h1>Will they say yes to your idea?</h1>
-      <p class="lede">A readiness check for your May case. About 6 minutes. Answer for how you work today, not how you plan to. Your answers stay on this page.</p>
+      <p class="lede">15 quick questions about how you talk about your ideas today. About 3 minutes. Nothing is sent unless you press Share at the end.</p>
     </div>
     <div class="count" id="count">Start</div>
   </div>
@@ -98,7 +98,7 @@ input.name{width:100%;font:17px Outfit,system-ui,sans-serif;border:1.5px solid v
     <p class="area">Before you start</p>
     <p class="q" style="min-height:0">Which is closest to your work today?</p>
     <div class="roles" id="roles"></div>
-    <label class="l" for="yes">Communication is about influence. What do you want people to say yes to? <span style="font-weight:400;color:var(--mute)">(one sentence, optional)</span></label>
+    <label class="l" for="yes">What do you want people to say yes to? <span style="font-weight:400;color:var(--mute)">(one sentence, you can skip this)</span></label>
     <textarea id="yes" placeholder="For example: I want my boss to try tablet checklists on one ship from March."></textarea>
     <div class="row" style="margin-top:18px"><button class="yes" id="bStart" disabled style="opacity:.5">Start</button></div>
   </section>
@@ -163,51 +163,41 @@ const R = [
   {n:"People and Crew", d:"HR, crewing, leadership on board", p:"Make captains want what you're bringing them."},
   {n:"Commercial", d:"Freight, sales, chartering, customers", p:"Bring your colleagues with you, not only your customers."},
   {n:"Operations", d:"Fleet, port, daily running of the ships", p:"Roll out a change the crew asks for, and get the budget to do it."},
-  {n:"Technical and Strategy", d:"Shipyard, newbuilds, long-term plans", p:"Make a decision for a ship that sails until 2050 clear in three minutes."}
+  {n:"Technical and Strategy", d:"Shipyard, newbuilds, long-term plans", p:"Explain a decision for a ship that sails until 2050 in three minutes."}
 ];
 const A = [
-  {k:"P", n:"Point", tip:"Write your idea as one sentence a new colleague from another department would understand. Read it aloud. If you need a breath in the middle, cut again."},
-  {k:"I", n:"Interest", tip:"Before your next meeting, write down the one thing this listener worries about most, and open with that. For the hardest part of your idea, find a comparison from their world: \"it works like...\"."},
-  {k:"T", n:"Trust", tip:"Put one number on it (euros or hours saved, or the cost of a one-ship trial) and one real event from your own ship or route, told as a short story: where we were, what went wrong, what changed."},
-  {k:"C", n:"Crew", tip:"Find the person most likely to resist quietly and talk to them one to one first. When they object, ask a question before you answer."},
-  {k:"H", n:"Heading", tip:"End with one specific request: a decision, a name and a date. Ask for a small first step (one ship, one route, one month), not everything."}
+  {k:"P", n:"Presence", tip:"In your next meeting, stop for two full seconds after your main point. It feels long to you and normal to everyone else."},
+  {k:"I", n:"Insight", tip:"Before your next talk with your boss, write down two things: what they worry about most, and what you want them to say yes to."},
+  {k:"T", n:"Translation", tip:"Explain your diploma project to someone at home in one sentence. If they ask \"what does that mean?\", make it simpler and try again."},
+  {k:"C", n:"Captivate", tip:"Find one real moment from work that shows the problem you want to fix. Tell it in under a minute, then give your one number."},
+  {k:"H", n:"Humanize", tip:"This week, ask two people who will be affected by your idea what worries them. Use their words when you present."}
 ];
-// [area, text] for yes/no; [area, text, options, index of the good option] for situations
+// [area, statement]. Every "Yes" is the good answer.
 const Q = [
-  [0,"I can say my capstone idea in one sentence someone outside my department would understand."],
-  [0,"When I get the floor in a meeting, I give my conclusion first and the background after."],
-  [0,"If my 20 minutes are cut to 3, I know exactly what I keep."],
-  [0,"Your managing director, at the coffee machine: \"So what's this diploma project of yours about?\" You:",
-    ["Explain how the project started.","Say what it changes for the company in one sentence, and offer ten minutes later this week.","Say it's still early days.","Describe the technology behind it."],1],
-  [1,"Before an important meeting, I write down what the other side cares about most."],
-  [1,"For the same idea, I open differently for my boss than for the crew."],
-  [1,"When an idea is hard to grasp, I compare it to something the listener already knows from their own work or daily life."],
-  [1,"You explain data-based freight pricing to a sales colleague who trusts his own feel for the market. Your opening line:",
-    ["\"The model uses historical bookings and demand curves.\"","\"Management wants us all to price the same way.\"","\"It works like airline seats: same seat, but the price follows demand. We'd do that for lane metres, and you still make the final call.\"","\"The data shows we lose money the way we do it now.\""],2],
-  [2,"I know roughly what my idea costs and saves, in euros or hours."],
-  [2,"I have one real event from our own ship, route or customer that shows the problem my project solves."],
-  [2,"When I use an example like that, I tell it as a short story (where we were, what went wrong, what changed, how it ended), not only as a number."],
-  [2,"The steering group gives you three minutes. The first question: \"What will it cost?\" You:",
-    ["Say it's too early to say.","Walk them through the full budget sheet.","Give a range, what drives it, and what a small trial would cost.","Say the benefits matter more than the cost."],2],
-  [3,"In the last month I changed a plan because of something a more junior person said."],
-  [3,"When someone objects, I ask a question before I answer."],
-  [3,"I know who will quietly resist my idea, and I've talked to them one to one."],
-  [3,"You bring tablets for car-deck checklists. The bosun says: \"So, more work for us again.\" You:",
-    ["Explain that the company requires it.","Show the dashboard management will get.","Promise good training.","Show which of his three paper forms disappears tomorrow, and ask what else annoys him."],3],
-  [4,"My presentations end with a specific request: a decision, a person, a date."],
-  [4,"I ask for a small first step (one ship, one route, one month) rather than everything at once."],
-  [4,"After my last presentation, something actually happened within two weeks because of it."],
-  [4,"At an industry working group you propose a common standard. Peers nod; the chair says \"Good, let's move on.\" You:",
-    ["Ask two named companies to test it with you and report back at the next meeting.","Thank them.","Send your slides afterwards.","Raise it again next year."],0]
+  [0,"If my managing director asked about my diploma project tomorrow, I could explain it calmly."],
+  [0,"When I present, I pay attention to my voice and body language."],
+  [0,"I pause on purpose so people can take in what I said."],
+  [1,"Before I present an idea, I find out what my boss cares about most."],
+  [1,"I know exactly what I want the steering group to say yes to in May."],
+  [1,"I explain the same idea differently to the crew and to managers."],
+  [2,"I can explain my diploma project in one clear sentence."],
+  [2,"If my 20 minutes are cut to 3, I know exactly what I need to say."],
+  [2,"I explain new ideas with examples from everyday work."],
+  [3,"I plan my first sentence so people want to hear more."],
+  [3,"I tell a short, real story from work to make my point."],
+  [3,"I use one number that shows why my idea matters."],
+  [4,"I am honest about the risks of my idea."],
+  [4,"When someone says no, I ask a question before I answer."],
+  [4,"Before I present, I ask the people who will do the work what they think."]
 ];
 const T = [
-  {n:"Alongside", min:0, t:"Your idea is sound, but it's still tied to the quay: people don't yet know what you want from them. Start with Point and Heading, and the rest gets easier."},
-  {n:"Under way", min:8, t:"You're moving, but the listener still sets the course. A few deliberate changes, starting with your lowest area below, will move your May case further than more polishing."},
-  {n:"On course", min:13, t:"People follow you and know what you're asking. What's left is sharpening for your hardest audience, usually the money or the crew."},
-  {n:"Full ahead", min:17, t:"You get decisions. Use Tuesday to stress-test your May case against the toughest questions, and help a colleague get there too."}
+  {n:"Alongside", min:0, t:"You know your work well, but your idea is not ready to be heard yet. Start with one thing: write your idea in one clear sentence."},
+  {n:"Under way", min:6, t:"You have a good base. Pick your focus area below and try its tip this week."},
+  {n:"On course", min:10, t:"You already do most of this. Now test it: present your idea in 3 minutes to a colleague and ask what they remember."},
+  {n:"Full ahead", min:13, t:"You are ready for most rooms. Practise on the hardest listener you know, and help a colleague in the group with their pitch."}
 ];
-const N = Q.length, PER = 4;
-const SCORECARD = "pitch-shipping", VERSION = "2026-12-11";
+const N = Q.length, PER = 3;
+const SCORECARD = "pitch-shipping", VERSION = "2026-12-13";
 const ENDPOINT = location.hostname === "localhost" ? "/mock" : "https://script.google.com/macros/s/AKfycbxE3dDZr6O8pGPf8sHQrhwQ3quIv71pxq9aKNurulFO1vfJv5rvuDgygDxoaT1jVx8w/exec";
 const COHORT = new URLSearchParams(location.search).get("c") || "abo-2026-12";
 const SID = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).toLowerCase();
