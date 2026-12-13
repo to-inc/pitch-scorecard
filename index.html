@@ -72,7 +72,6 @@ input[aria-invalid=true]{border-color:var(--accT)}
 textarea{resize:vertical;min-height:72px}
 .err{color:var(--accT);font-size:15px;font-weight:600;margin:calc(-1*var(--s2)) 0 var(--s4)}
 .err:empty{display:none}
-.priv{font-size:13px;color:var(--mute);margin:14px 0 0}
 .hint{font-size:13px;color:var(--mute);margin:14px 0 0}
 @media(hover:none){.hint{display:none}}
 .hide{display:none!important}
@@ -86,8 +85,6 @@ textarea{resize:vertical;min-height:72px}
 .trap{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 .sent{font-size:13px;font-weight:600;margin:4px 0 14px}.sent.ok{color:var(--ok)}.sent.wait{color:var(--mute)}.sent.fail{color:var(--accT)}
 .sent .retry{min-height:44px;padding:0 16px;font-size:15px;margin-left:var(--s3);background:var(--surface);color:var(--accT);border:1.5px solid var(--accT)}
-.note{font-size:13px;color:var(--mute);margin-top:28px;max-width:72ch}
-body.inq .note{display:none}
 @media(max-width:600px){
   body.inq h1,body.inq .lede,body.inq .brand{display:none}
   body.inq .top{margin-bottom:12px}
@@ -103,7 +100,7 @@ body.inq .note{display:none}
 <div class="wrap">
   <div class="top">
     <div>
-      <p class="brand">Science Pitchers · Åbo Akademi</p>
+      <p class="brand">Science Pitchers · Shipping Diploma</p>
       <h1>Will they say yes to your idea?</h1>
       <p class="lede">Welcome. This short survey helps us see where we are now and what we want to learn together. A 3-minute self-check: 15 statements, tap Yes or Not yet.</p>
     </div>
@@ -125,7 +122,6 @@ body.inq .note{display:none}
     <p class="help" id="oneHelp">Optional. One line is enough. Write it down. We'll come back to that.</p>
     <textarea id="one" aria-describedby="oneHelp"></textarea>
     <div class="btns" style="margin-top:var(--s4)"><button class="primary" id="bStart">Start</button></div>
-    <p class="priv">Only Tarek Omran sees your answers. The group and the organisers see averages only.</p>
   </section>
 
   <section class="card hide" id="ask" aria-live="polite">
@@ -160,7 +156,6 @@ body.inq .note{display:none}
     <div style="margin-top:6px"><button class="ghost" id="bChange">Change my answers</button></div>
   </section>
 
-  <p class="note">Science Pitchers · PITCH self-check for the Åbo Akademi Shipping Diploma, 15 Dec 2026. Data controller: Science Pitchers, Tarek Omran Oy (3098262-3), consult@tarekomran.com. Answers are stored in Google Workspace and deleted by 31 March 2027; to delete yours sooner, email your initials to consult@tarekomran.com.</p>
 </div>
 
 <script>
