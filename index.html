@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The PITCH Scorecard</title>
-<meta name="claude:search" content="A short readiness check for people in shipping who need a yes for an idea at work: pick your role, then answer 15 yes or not yet statements across Presence, Insight, Translation, Captivate and Humanise. Five letters fill as you answer, and the result shows your level, strongest area and one tip. Made for the Åbo Akademi Shipping Diploma session.">
+<meta name="claude:search" content="A short readiness check for people in shipping who need a yes for an idea at work: pick your role, then answer 15 yes or not yet statements across Presence, Insight, Translation, Captivate and Humanise. Five letters fill as you answer, and the result shows your score, level, five area bars and one tip. Made for the Åbo Akademi Shipping Diploma session.">
 <style>
 /* VOICE calm, respectful, senior; a readiness check for your May case, never a test
    IDEA a bridge console: five channels, P I T C H, that light up as you answer
@@ -23,7 +23,8 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .lede{color:var(--mute);margin:8px 0 0;max-width:56ch}
 .count{font-weight:600;color:var(--mute);white-space:nowrap}
 .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,14px);margin-bottom:22px}
-.tile{position:relative;border-radius:18px;background:var(--soft);aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);transition:box-shadow .3s}
+.tile{position:relative;border-radius:18px;background:var(--soft);aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);opacity:.1;transition:opacity .5s,box-shadow .3s}
+.tile.on,.tile.done{opacity:1}
 .tile.on{box-shadow:0 0 0 3px var(--or)}
 .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#ff8a4c,var(--or));transition:height .6s cubic-bezier(.2,.8,.2,1)}
 .tile b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,10vw,104px);font-weight:800;line-height:1}
@@ -56,26 +57,24 @@ textarea{width:100%;font:17px/1.45 -apple-system,system-ui,sans-serif;border:1.5
 .res h2{font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-.03em;margin:0 0 6px;font-weight:800}
 .res .score{font-size:20px;font-weight:600;color:var(--mute);margin:0 0 18px}
 .res p{max-width:62ch}
-.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:22px 0}
-.ladder div{border-radius:12px;padding:10px 12px;background:var(--soft);font-size:14px;color:var(--mute)}
-.ladder div b{display:block;color:var(--ink);font-size:15px}
-.ladder .me{background:var(--sea);color:#fff}.ladder .me b{color:#fff}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
-.two div{border-radius:16px;padding:16px 18px;background:var(--soft)}
-.two h3{margin:0 0 4px;font-size:16px}
-.two p{margin:0;color:var(--mute);font-size:16px}
-.promise{background:var(--seaS);border-radius:16px;padding:16px 18px;margin:0 0 22px}
-.promise b{color:var(--sea)}
-.mine{border-left:4px solid var(--or);padding:4px 0 4px 14px;margin:0 0 22px;color:var(--ink)}
+.bars{display:grid;gap:10px;margin:26px 0}
+.bars div{display:grid;grid-template-columns:112px 1fr 34px;align-items:center;gap:12px;font-size:15px;font-weight:600}
+.bars i{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bars i u{display:block;height:100%;background:var(--or);border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bars span{color:var(--mute);text-align:right}
+.focus{background:var(--soft);border-radius:18px;padding:18px 20px}
+.focus h3{margin:0 0 4px;font-size:17px}
+.focus p{margin:0;color:var(--mute)}
+.help{font-weight:400;color:var(--mute);font-size:15px;margin:-4px 0 8px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .cta{background:var(--ink);color:#fff}
 input.name{width:100%;font:17px -apple-system,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;color:var(--ink);margin-bottom:16px}
-.priv{font-size:14px;color:var(--mute);background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 20px}
+.priv{font-size:14px;color:var(--mute);margin:14px 0 0}
 .trap{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 .sent{font-size:14px;font-weight:600;margin:0 0 14px}.sent.ok{color:#1f7a4d}.sent.wait{color:var(--mute)}.sent.fail{color:#b4540a}.sent .retry{min-height:34px;padding:0 14px;font-size:14px;margin-left:10px;background:#fff;color:#b4540a;border:1.5px solid #b4540a}
 .note{font-size:13px;color:var(--mute);margin-top:28px;max-width:72ch}
 .note a{color:var(--or)}
-@media(max-width:600px){body.go .lede,body.go .brand{display:none}body.go .top{margin-bottom:14px}.tile{border-radius:12px}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.yes,.no{flex:1}}
+@media(max-width:600px){body.go .lede,body.go .brand{display:none}body.go .top{margin-bottom:14px}.tile{border-radius:12px}.bars div{grid-template-columns:96px 1fr 30px}.yes,.no{flex:1}}
 @media(prefers-reduced-motion:reduce){.fill,.bar i{transition:none}}
 </style>
 </head>
@@ -85,7 +84,7 @@ input.name{width:100%;font:17px -apple-system,system-ui,sans-serif;border:1.5px 
     <div>
       <p class="brand">Science Pitchers · Shipping Diploma, Åbo Akademi</p>
       <h1>Will they say yes to your idea?</h1>
-      <p class="lede">15 quick questions about how you talk about your ideas today. About 3 minutes. Nothing is sent unless you press Share at the end.</p>
+      <p class="lede">15 quick questions about how you talk about your ideas today. About 3 minutes.</p>
     </div>
     <div class="count" id="count">Start</div>
   </div>
@@ -96,9 +95,13 @@ input.name{width:100%;font:17px -apple-system,system-ui,sans-serif;border:1.5px 
     <p class="area">Before you start</p>
     <p class="q" style="min-height:0">Which is closest to your work today?</p>
     <div class="roles" id="roles"></div>
-    <label class="l" for="yes">What do you want people to say yes to? <span style="font-weight:400;color:var(--mute)">(one sentence, you can skip this)</span></label>
-    <textarea id="yes" placeholder="For example: I want my boss to try tablet checklists on one ship from March."></textarea>
+    <label class="l" for="ini">Your initials</label>
+    <input class="name" id="ini" maxlength="10" autocomplete="off" placeholder="e.g. Alexander Stubb = A.S.">
+    <label class="l" for="one">What's the one thing you want to get out of the session?</label>
+    <p class="help">Write it down. We'll come back to that.</p>
+    <textarea id="one"></textarea>
     <div class="row" style="margin-top:18px"><button class="yes" id="bStart" disabled style="opacity:.5">Start</button></div>
+    <p class="priv">Only Tarek Omran sees your answers. The group and the organisers see averages only.</p>
   </section>
 
   <section class="card hide" id="ask" aria-live="polite">
@@ -115,77 +118,60 @@ input.name{width:100%;font:17px -apple-system,system-ui,sans-serif;border:1.5px 
   </section>
 
   <section class="card hide" id="share" aria-live="polite">
-    <p class="area">Almost there</p>
-    <p class="q" style="min-height:0">Share your answers with Tarek?</p>
-    <p class="priv">Your answers go to Tarek Omran only, so he can shape the session around the group. Åbo Akademi and your employer see only the group average and how the group spreads across the four levels, never your answers. Answers are stored in Google Workspace and deleted by 31 March 2027. To delete yours sooner, send your reference code to consult@tarekomran.com. Please don't name colleagues or customers in the text boxes.</p>
-    <label class="l" for="fname">First name <span style="font-weight:400;color:var(--mute)">(optional, only Tarek sees it)</span></label>
-    <input class="name" id="fname" maxlength="40" autocomplete="off">
+    <p class="area">Done</p>
+    <p class="q" style="min-height:0">That's all 15.</p>
+    <div id="iniAgain" class="hide"><label class="l" for="ini2">Your initials</label>
+    <input class="name" id="ini2" maxlength="10" autocomplete="off" placeholder="e.g. Alexander Stubb = A.S."></div>
     <div class="trap" aria-hidden="true"><label>Leave empty <input id="hp_check" name="hp_check" tabindex="-1" autocomplete="off"></label></div>
-    <div class="btns">
-      <button class="yes" id="bShare">Share with Tarek and see my result</button>
-      <button class="no" id="bSkip">See my result without sharing</button>
-    </div>
+    <div class="btns"><button class="yes" id="bShare">Share with Tarek and see my result</button></div>
     <div class="row" style="margin-top:8px"><button class="ghost" id="bBack2">Back</button></div>
   </section>
 
   <section class="card res hide" id="res" aria-live="polite">
-    <p class="area">Your readiness</p>
-    <h2 id="tier"></h2>
     <p class="score" id="score"></p>
-    <p class="sent hide" id="sent"></p>
+    <h2 id="tier"></h2>
     <p id="tierText"></p>
-    <div class="ladder" id="ladder"></div>
-    <div class="two">
-      <div><h3 id="bestH"></h3><p id="bestP"></p></div>
-      <div><h3 id="workH"></h3><p id="workP"></p></div>
-    </div>
-    <div class="promise" id="promise"></div>
-    <p class="mine hide" id="mine"></p>
-    <label class="l" for="one">What's the one thing you want to get out of the session?</label>
-    <textarea id="one" placeholder="Write it down now. We'll come back to it at the end of the afternoon." ></textarea>
-    <div class="row" style="margin:10px 0 22px"><button class="no" id="bWish">Save for the session</button><span class="sent hide" id="wishMsg" style="margin:0"></span></div>
-    <div class="row">
-      <button class="no" id="bCopy">Copy my result</button>
-      <button class="ghost" id="bAgain">Start again</button>
-    </div>
+    <div class="bars" id="bars"></div>
+    <div class="focus"><h3 id="workH"></h3><p id="workP"></p></div>
+    <p class="sent hide" id="sent" style="margin:18px 0 0"></p>
   </section>
 
-  <p class="note">Science Pitchers · PITCH readiness check for the Åbo Akademi Shipping Diploma, 15 Dec 2026. Data controller: Science Pitchers, Tarek Omran Oy (3098262-3), consult@tarekomran.com.</p>
+  <p class="note">Science Pitchers · PITCH readiness check for the Åbo Akademi Shipping Diploma, 15 Dec 2026. Data controller: Science Pitchers, Tarek Omran Oy (3098262-3), consult@tarekomran.com. Answers are stored in Google Workspace and deleted by 31 March 2027; to delete yours sooner, email your initials to consult@tarekomran.com.</p>
 </div>
 
 <script>
 {
 const R = [
-  {n:"Master Ashore", d:"Came ashore from the bridge; now help run the organisation", p:"On board, your word was enough. Ashore, get the same result without the rank."},
-  {n:"People and Crew", d:"HR, crewing, leadership on board", p:"Make captains want what you're bringing them."},
-  {n:"Commercial", d:"Freight, sales, chartering, customers", p:"Bring your colleagues with you, not only your customers."},
-  {n:"Operations", d:"Fleet, port, daily running of the ships", p:"Roll out a change the crew asks for, and get the budget to do it."},
-  {n:"Technical and Strategy", d:"Shipyard, newbuilds, long-term plans", p:"Explain a decision for a ship that sails until 2050 in three minutes."}
+  {n:"Master Ashore", d:"Came ashore from the bridge; now help run the organisation"},
+  {n:"People and Crew", d:"HR, crewing, leadership on board"},
+  {n:"Commercial", d:"Freight, sales, chartering, customers"},
+  {n:"Operations", d:"Fleet, port, daily running of the ships"},
+  {n:"Technical and Strategy", d:"Shipyard, newbuilds, long-term plans"}
 ];
 const A = [
   {k:"P", n:"Presence", tip:"In your next meeting, stop for two full seconds after your main point. It feels long to you and normal to everyone else."},
   {k:"I", n:"Insight", tip:"Before your next talk with your boss, write down two things: what they worry about most, and what you want them to say yes to."},
   {k:"T", n:"Translation", tip:"Explain your diploma project to someone at home in one sentence. If they ask \"what does that mean?\", make it simpler and try again."},
-  {k:"C", n:"Captivate", tip:"Find one real moment from work that shows the problem you want to fix. Tell it in under a minute, then give your one number."},
+  {k:"C", n:"Captivate", tip:"Find one real moment from work that shows the problem you want to fix. Tell it in under a minute, then give the number that shows how big it is."},
   {k:"H", n:"Humanise", tip:"This week, ask two people who will be affected by your idea what worries them. Use their words when you present."}
 ];
 // [area, statement]. Every "Yes" is the good answer.
 const Q = [
-  [0,"If my managing director asked about my diploma project tomorrow, I could explain it calmly."],
+  [0,"If my managing director asked about my diploma project tomorrow, I could explain it briefly and really connect with them."],
   [0,"When I present, I pay attention to my voice and body language."],
-  [0,"I pause on purpose so people can take in what I said."],
+  [0,"I use short pauses on purpose, so people have time to think about what I just said."],
   [1,"Before I present an idea, I find out what my boss cares about most."],
-  [1,"I know exactly what I want the decision makers to say yes to in May."],
+  [1,"I know exactly what I want the decision makers to say yes to in May 2027."],
   [1,"I explain the same idea differently to the crew and to managers."],
   [2,"I can explain my diploma project in one clear sentence."],
   [2,"If my 20 minutes are cut to 3, I know exactly what I need to say."],
-  [2,"I explain new ideas with examples from everyday work."],
-  [3,"I plan my first sentence so people want to hear more."],
-  [3,"I tell a short, real story from work to make my point."],
-  [3,"I use one number that shows why my idea matters."],
-  [4,"I name the risks of my idea openly."],
-  [4,"When someone says no, I ask a question before I answer."],
-  [4,"Before I present, I ask the people who will do the work what they think."]
+  [2,"I explain new ideas with everyday work examples and comparisons my audience already knows."],
+  [3,"I plan my first sentence to hook people, so they want to hear more."],
+  [3,"I tell a short, real story from work or from my audience's world to make my point."],
+  [3,"I use relevant numbers to show how big the problem is and why my idea matters."],
+  [4,"I name the risks of my idea clearly."],
+  [4,"When someone pushes back, I name their worries before they do, and I ask questions to find the real reason."],
+  [4,"Before I present, I ask the people who do the work how it goes today and what they think of my idea."]
 ];
 const T = [
   {n:"Alongside", min:0, t:"You know your work well, but your idea is not ready to be heard yet. Start with one thing: write your idea in one clear sentence."},
@@ -194,16 +180,14 @@ const T = [
   {n:"Full ahead", min:13, t:"You are ready for most rooms. Practise on the hardest listener you know, and help a colleague in the group with their pitch."}
 ];
 const N = Q.length, PER = 3;
-const SCORECARD = "pitch-shipping", VERSION = "2026-12-13";
+const SCORECARD = "pitch-shipping", VERSION = "2026-12-14";
 const ENDPOINT = location.hostname === "localhost" ? "/mock" : "https://script.google.com/macros/s/AKfycbxE3dDZr6O8pGPf8sHQrhwQ3quIv71pxq9aKNurulFO1vfJv5rvuDgygDxoaT1jVx8w/exec";
 const COHORT = new URLSearchParams(location.search).get("c") || "abo-2026-12";
 // One ID per browser tab, so "Start again" updates the same row instead of adding a second one.
 const SID = (()=>{ let v; try { v = sessionStorage.getItem("pitchSid"); } catch(e){}
   if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).toLowerCase(); try { sessionStorage.setItem("pitchSid", v); } catch(e){} }
   return v; })();
-const REF = "P" + SID.replace(/-/g, "").slice(0, 6).toUpperCase();  // starts with a letter so Sheets never turns it into a number
 const STARTED = new Date().toISOString();
-let consent = "no";
 // Unsent payloads wait in this browser and retry, so a weak signal never loses answers.
 const OUTBOX = "pitchOutbox";
 function box(){ try { return JSON.parse(localStorage.getItem(OUTBOX) || "[]"); } catch(e){ return []; } }
@@ -245,7 +229,7 @@ setInterval(retryAll, 15000);
 window.addEventListener("online", retryAll);
 flush();
 const $ = id => document.getElementById(id);
-let ans = [], raw = [], i = 0, role = -1, summary = () => "";
+let ans = [], raw = [], i = 0, role = -1;
 
 $("board").innerHTML = A.map((a,j)=>`<div class="tile" id="t${j}"><div class="fill"></div><b><span>${a.k}</span></b><small>${a.n}</small></div>`).join("");
 $("roles").innerHTML = R.map((r,j)=>`<button class="role" data-j="${j}"><b>${r.n}</b><span>${r.d}</span></button>`).join("");
@@ -263,8 +247,8 @@ function paint(){
   A.forEach((a,j)=>{
     const t = $("t"+j);
     t.querySelector(".fill").style.height = (s[j]/PER*100)+"%";
-    t.classList.toggle("some", s[j]>=1);
     t.classList.toggle("full", s[j]===PER);
+    t.classList.toggle("done", Q.every((q,k)=>q[0]!==j || k<i));   // the letter lights up once its three questions are answered
     t.classList.toggle("on", i<N && role>=0 && $("intro").classList.contains("hide") && Q[i][0]===j);
   });
 }
@@ -287,62 +271,43 @@ function answer(v){ const now = Date.now(); if (i>=N || now - lastTap < 350) ret
 $("opts").addEventListener("click", e=>{ const b=e.target.closest(".opt"); if(!b) return; raw[i] = "abcd"[+b.dataset.j]; answer(+b.dataset.j===Q[i][3]); });
 function askShare(){
   $("ask").classList.add("hide"); $("share").classList.remove("hide"); $("count").textContent = "Done";
+  $("iniAgain").classList.toggle("hide", !!$("ini").value.trim());
 }
 $("bBack2").addEventListener("click", ()=>{ $("share").classList.add("hide"); i--; ans.length = i; show(); });
-$("bSkip").addEventListener("click", ()=>{ consent = "no"; $("share").classList.add("hide"); result(); });
-$("bShare").addEventListener("click", ()=>{ consent = "yes"; $("share").classList.add("hide"); result(); });
+$("bShare").addEventListener("click", ()=>{ if (!$("ini").value.trim()) $("ini").value = $("ini2").value; $("share").classList.add("hide"); result(); });
 function tierOf(n){ return T.filter(t=>n>=t.min).pop(); }
 function result(){
   const s = per(), tot = s.reduce((a,b)=>a+b,0), tr = tierOf(tot);
   $("ask").classList.add("hide"); $("res").classList.remove("hide");
   $("count").textContent = "Done";
+  $("score").textContent = tot+" of "+N;
   $("tier").textContent = tr.n;
-  $("score").textContent = tot+" of "+N+" · "+R[role].n;
   $("tierText").textContent = tr.t;
-  $("ladder").innerHTML = T.map((t,j)=>`<div class="${t===tr?"me":""}"><b>${t.n}</b>${t.min} to ${j<3?T[j+1].min-1:N}</div>`).join("");
+  $("bars").innerHTML = A.map((a,j)=>`<div>${a.n}<i><u style="width:0"></u></i><span>${s[j]}/${PER}</span></div>`).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$("bars").querySelectorAll("u").forEach((u,j)=>u.style.width=(s[j]/PER*100)+"%")));
   const order = s.map((v,j)=>[v,j]);
   const best = order.slice().sort((a,b)=>b[0]-a[0]||a[1]-b[1])[0];
   const work = order.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0];
-  const even = best[0] === work[0];
-  $("bestH").textContent = even ? "Even across all five ("+best[0]+" of "+PER+" each)" : "Strongest: "+A[best[1]].n+" ("+best[0]+" of "+PER+")";
-  $("bestP").textContent = even ? "No area stands out, so start with the one below." : "Use it on purpose: let it carry the weaker parts of your case.";
-  $("workH").textContent = "Your focus in the session: "+A[work[1]].n+" ("+work[0]+" of "+PER+")";
-  $("workP").textContent = work[0]===PER ? "Every area is full. Bring your hardest question to the session." : A[work[1]].tip;
-  $("promise").innerHTML = "";
-  const b=document.createElement("b"); b.textContent="For you as "+R[role].n+": "; $("promise").append(b, R[role].p);
-  const mine = $("yes").value.trim();
-  $("mine").classList.toggle("hide", !mine);
-  $("mine").textContent = mine ? "Your sentence today: “"+mine+"” In the session you'll rewrite it and compare." : "";
-  if (consent === "yes") sendResult(s, tot, tr, best, work, mine);
-  summary = () => "PITCH readiness check (ref "+REF+"): "+tr.n+", "+tot+"/"+N+" ("+R[role].n+"). "+A.map((a,j)=>a.n+" "+s[j]+"/"+PER).join(", ")+"."+(mine?" My yes: "+mine:"")+($("one").value.trim()?" One thing I want from the session: "+$("one").value.trim():"");
+  $("workH").textContent = work[0]===PER ? "Every area is full" : "Your focus: "+A[work[1]].n;
+  $("workP").textContent = work[0]===PER ? "Bring your hardest question to the session." : A[work[1]].tip;
+  sendResult(s, tot, tr, best, work);
 }
-function sendResult(s, tot, tr, best, work, mine){
-  const d = {action:"submit", scorecard_id:SCORECARD, scorecard_version:VERSION, cohort:COHORT, submission_id:SID, ref_code:REF,
-    website:$("hp_check").value, consent_share:"yes", consent_text_version:"2026-12-11", is_test: COHORT === "test" ? "yes" : "no",
+function sendResult(s, tot, tr, best, work){
+  const d = {action:"submit", scorecard_id:SCORECARD, scorecard_version:VERSION, cohort:COHORT, submission_id:SID,
+    website:$("hp_check").value, consent_share:"yes", consent_text_version:"2026-12-14", is_test: COHORT === "test" ? "yes" : "no",
     started_at:STARTED, duration_sec:Math.round((Date.now() - Date.parse(STARTED)) / 1000),
-    first_name:$("fname").value.trim(), role:R[role].n, yes_goal:mine,
+    initials:$("ini").value.trim(), role:R[role].n, session_wish:$("one").value.trim(),
     total:tot, band:tr.n, strongest:A[best[1]].n, weakest:A[work[1]].n};
   A.forEach((a,j)=>{ d["score_"+a.k] = s[j]; });
   Q.forEach((q,j)=>{ const k = String(j+1).padStart(2,"0");
     d["q"+k] = q.length > 2 ? raw[j] : (ans[j] ? "yes" : "no"); d["p"+k] = ans[j] ? 1 : 0; });
-  send(d, $("sent"), "Sent to Tarek. Your reference: " + REF);
+  send(d, $("sent"), "Sent to Tarek.");
 }
-$("bWish").addEventListener("click", ()=>{
-  const w = $("one").value.trim(); if (!w) return;
-  if (consent !== "yes"){ $("wishMsg").classList.remove("hide"); $("wishMsg").textContent = "Kept on this page only (you chose not to share)."; return; }
-  send({action:"update", scorecard_id:SCORECARD, cohort:COHORT, submission_id:SID, tuesday_wish:w}, $("wishMsg"), "Saved.");
-});
 $("bYes").addEventListener("click",()=>answer(true));
 $("bNo").addEventListener("click",()=>answer(false));
 $("bBack").addEventListener("click",()=>{
   if(i>0){ i--; ans.length=i; show(); }
   else { document.body.classList.remove("go"); $("ask").classList.add("hide"); $("intro").classList.remove("hide"); $("count").textContent="Start"; paint(); }
-});
-$("bAgain").addEventListener("click",()=>location.reload());
-$("bCopy").addEventListener("click", async e=>{
-  const b=e.currentTarget;
-  try{ await navigator.clipboard.writeText(summary()); b.textContent="Copied"; }catch(err){ b.textContent="Copy failed"; }
-  setTimeout(()=>b.textContent="Copy my result",1600);
 });
 document.addEventListener("keydown",e=>{
   if (e.target.tagName==="BUTTON" && (e.key===" "||e.key==="Enter")) return;
