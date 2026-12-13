@@ -77,7 +77,7 @@ input.name{width:100%;font:17px Outfit,system-ui,sans-serif;border:1.5px solid v
 .sent{font-size:14px;font-weight:600;margin:0 0 14px}.sent.ok{color:#1f7a4d}.sent.wait{color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin-top:28px;max-width:72ch}
 .note a{color:var(--or)}
-@media(max-width:600px){.tile{border-radius:12px}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.yes,.no{flex:1}}
+@media(max-width:600px){body.go .lede,body.go .brand{display:none}body.go .top{margin-bottom:14px}.tile{border-radius:12px}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.yes,.no{flex:1}}
 @media(prefers-reduced-motion:reduce){.fill,.bar i{transition:none}}
 </style>
 </head>
@@ -239,7 +239,7 @@ $("roles").addEventListener("click", e=>{
   document.querySelectorAll(".role").forEach(x=>x.classList.toggle("pick", x===b));
   $("bStart").disabled=false; $("bStart").style.opacity=1;
 });
-$("bStart").addEventListener("click", ()=>{ $("intro").classList.add("hide"); show(); });
+$("bStart").addEventListener("click", ()=>{ document.body.classList.add("go"); $("intro").classList.add("hide"); show(); });
 
 function per(){ const s=[0,0,0,0,0]; ans.forEach((v,j)=>{ if(v) s[Q[j][0]]++; }); return s; }
 function paint(){
@@ -319,7 +319,7 @@ $("bYes").addEventListener("click",()=>answer(true));
 $("bNo").addEventListener("click",()=>answer(false));
 $("bBack").addEventListener("click",()=>{
   if(i>0){ i--; ans.length=i; show(); }
-  else { $("ask").classList.add("hide"); $("intro").classList.remove("hide"); $("count").textContent="Start"; paint(); }
+  else { document.body.classList.remove("go"); $("ask").classList.add("hide"); $("intro").classList.remove("hide"); $("count").textContent="Start"; paint(); }
 });
 $("bAgain").addEventListener("click",()=>{ location.reload(); return; ans=[]; i=0; $("res").classList.add("hide"); $("intro").classList.remove("hide"); $("count").textContent="Start"; paint(); $("prog").style.width="0"; });
 $("bCopy").addEventListener("click", async e=>{
