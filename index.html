@@ -4,140 +4,155 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The PITCH Scorecard</title>
-<meta name="claude:search" content="A short readiness check for people in shipping who need a yes for an idea at work: pick your role, then answer 15 yes or not yet statements across Presence, Insight, Translation, Captivate and Humanise. Five letters fill as you answer, and the result shows your score, level, five area bars and one tip. Made for the Åbo Akademi Shipping Diploma session.">
+<meta name="claude:search" content="A 3-minute self-check for people in shipping who need a yes for an idea at work: pick your role, add your initials, then tap Yes or Not yet on 15 statements across Presence, Insight, Translation, Captivate and Humanise. The five letters light up as each area is done, and the result shows your level, score out of 15 and one focus tip. Made for the Åbo Akademi Shipping Diploma session.">
 <style>
-/* VOICE calm, respectful, senior; a readiness check for your May case, never a test
-   IDEA a bridge console: five channels, P I T C H, that light up as you answer
-   PICTURE five tall letter tiles whose orange fill rises with each good answer
-   COLOUR white ground, ink navy #16213e, Science Pitchers orange #f26b2a, Baltic blue #0a5c8a support
-   TYPE system font (SF on Apple), 800 for letters and titles, 400 for text; no web font, so nothing loads before consent
-   LAYOUT laptop: title row, letter board full width, card under it; phone: same order, stacked */
-:root{color-scheme:light;--bg:#fff;--soft:#f5f5f7;--card:#fff;--ink:#16213e;--mute:#6b7085;--line:#e6e7ee;--or:#f26b2a;--orS:#fde9de;--sea:#0a5c8a;--seaS:#e8f1f7}
+/* VOICE calm, respectful, senior; a self-check for your May case, never a test
+   IDEA five letters, P I T C H; one lights up at a time while you answer
+   COLOUR white ground, soft #f5f5f7, ink #16213e, one accent: Science Pitchers orange (#f26b2a fill, #c2410c text)
+   TYPE system font; five sizes 13 / 15 / 17 / 22 / 34; headings 700
+   LAYOUT one column; letter board max 560px; on phones the title hides during questions */
+:root{color-scheme:light;--bg:#fff;--soft:#f5f5f7;--ink:#16213e;--mute:#6e6e73;--line:#e5e5ea;--acc:#f26b2a;--accT:#c2410c;--accS:#fdece3}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 56px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:24px}
-.brand{font-weight:700;font-size:14px;color:var(--sea);margin:0 0 8px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
-.lede{color:var(--mute);margin:8px 0 0;max-width:56ch}
-.count{font-weight:600;color:var(--mute);white-space:nowrap}
-.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,14px);margin-bottom:22px}
-.tile{position:relative;border-radius:18px;background:var(--soft);aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);opacity:.1;transition:opacity .5s,box-shadow .3s}
-.tile.on,.tile.done{opacity:1}
-.tile.on{box-shadow:0 0 0 3px var(--or)}
-.fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#ff8a4c,var(--or));transition:height .6s cubic-bezier(.2,.8,.2,1)}
-.tile b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,10vw,104px);font-weight:800;line-height:1}
-.tile b span{color:var(--ink)}
-.tile.full b span{color:#fff}
-.tile small{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:clamp(11px,1.6vw,14px);font-weight:600;color:var(--mute)}
-.tile.full small{color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,40px);box-shadow:0 1px 2px rgba(22,33,62,.05),0 14px 40px rgba(22,33,62,.07)}
-.area{font-weight:600;color:var(--or);margin:0 0 6px;font-size:15px}
-.q{font-size:clamp(22px,3.2vw,30px);line-height:1.22;font-weight:600;margin:0 0 24px;letter-spacing:-.01em;text-wrap:balance;min-height:2.4em}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-button,.cta{font:600 17px -apple-system,system-ui,sans-serif;min-height:52px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.yes{background:var(--or);color:#fff;min-width:140px}
-.no{background:var(--orS);color:var(--ink);min-width:140px}
-.ghost{background:transparent;color:var(--mute);padding:0 12px}
-button:focus-visible,.cta:focus-visible,.opt:focus-visible,.role:focus-visible,textarea:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
-button:hover{filter:brightness(1.05)}
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:22px}
-.role,.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;min-height:52px;transition:border-color .2s,background .2s;font-size:16px;line-height:1.35}
-.role b{display:block;font-size:17px}.role span{color:var(--mute);font-size:14px}
-.role:hover,.opt:hover{border-color:var(--or)}
-.role.pick{border-color:var(--or);background:var(--orS)}
-.opts{display:grid;gap:10px;margin-bottom:6px}
-label.l{display:block;font-weight:600;margin:4px 0 8px}
-textarea{width:100%;font:17px/1.45 -apple-system,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;resize:vertical;min-height:84px;color:var(--ink)}
-.bar{height:6px;border-radius:9px;background:var(--line);margin-top:26px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
-.hint{font-size:14px;color:var(--mute);margin-top:10px}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 48px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:20px}
+.brand{font-weight:600;font-size:13px;color:var(--mute);margin:0 0 6px}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.022em;margin:0;font-weight:700;text-wrap:balance}
+.lede{color:var(--mute);margin:8px 0 0;max-width:56ch;font-size:17px}
+.count{font-weight:600;color:var(--mute);white-space:nowrap;font-size:15px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:560px;margin-bottom:8px}
+.tile{position:relative;border-radius:14px;background:var(--soft);aspect-ratio:1;overflow:hidden;border:1px solid var(--line);transition:opacity .4s,box-shadow .2s}
+.fill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--acc);transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.tile b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,7vw,48px);font-weight:700;line-height:1;padding-bottom:12px}
+.tile small{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;font-weight:600;color:var(--mute)}
+.tile small .sc{display:none}
+.boardNote{font-size:13px;color:var(--mute);margin:0 0 20px}
+/* during questions: one letter at a time; a finished area turns solid */
+body.go .tile{opacity:.1}
+body.go .tile.on{opacity:1;box-shadow:0 0 0 1.5px var(--acc)}
+body.go .tile.done{opacity:1}
+body.go .tile.done .fill{height:100%!important}
+.tile.done b,.tile.done small,.tile.top b,.tile.top small{color:#fff}
+/* result: fill shows the score per area */
+body.end .tile{opacity:1}
+body.end .tile small .sc{display:inline}
+body.end .tile small{color:var(--ink)}
+body.end .tile.top small{color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 1px 2px rgba(22,33,62,.04),0 10px 30px rgba(22,33,62,.06)}
+.area{font-weight:600;color:var(--accT);margin:0 0 4px;font-size:15px}
+.help{color:var(--mute);font-size:15px;margin:0 0 10px}
+.q{font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.022em;margin:0 0 22px;text-wrap:balance}
+.anim{animation:rise .18s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 17px -apple-system,system-ui,sans-serif;min-height:52px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;color:var(--ink);background:var(--soft)}
+.primary{background:var(--ink);color:#fff}
+.ans{flex:1;min-width:130px;transition:background .12s,color .12s}
+.ans.was{box-shadow:inset 0 0 0 2px var(--acc)}
+.ans.flash{background:var(--acc);color:#fff}
+.ghost{background:transparent;color:var(--mute);padding:0 10px;min-height:44px}
+button:focus-visible,.role:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(hover:hover){button:hover{filter:brightness(.97)}.primary:hover{filter:brightness(1.15)}}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin-bottom:22px}
+.role{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;min-height:52px;font-size:15px;line-height:1.35;color:var(--mute)}
+.role b{display:block;font-size:17px;color:var(--ink);font-weight:600}
+.role.pick{border-color:var(--acc);background:var(--accS)}
+label.l{display:block;font-weight:600;margin:4px 0 2px;font-size:17px}
+input.name,textarea{width:100%;font:17px/1.4 -apple-system,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);background:#fff}
+input.name{min-height:48px;margin-bottom:18px;max-width:220px}
+textarea{resize:vertical;min-height:72px}
+.err{color:var(--accT);font-size:15px;font-weight:600;margin:-10px 0 14px}
+.err:empty{display:none}
+.priv{font-size:13px;color:var(--mute);margin:14px 0 0}
+.hint{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(hover:none){.hint{display:none}}
 .hide{display:none!important}
-.res h2{font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-.03em;margin:0 0 6px;font-weight:800}
-.res .score{font-size:20px;font-weight:600;color:var(--mute);margin:0 0 18px}
-.res p{max-width:62ch}
-.bars{display:grid;gap:10px;margin:26px 0}
-.bars div{display:grid;grid-template-columns:112px 1fr 34px;align-items:center;gap:12px;font-size:15px;font-weight:600}
-.bars i{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
-.bars i u{display:block;height:100%;background:var(--or);border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
-.bars span{color:var(--mute);text-align:right}
-.focus{background:var(--soft);border-radius:18px;padding:18px 20px}
-.focus h3{margin:0 0 4px;font-size:17px}
+.res h2{font-size:clamp(34px,6vw,56px);line-height:1;letter-spacing:-.022em;margin:0 0 6px;font-weight:700}
+.res .score{font-size:22px;font-weight:600;color:var(--mute);margin:0}
+.res p{max-width:60ch}
+.focus{background:var(--soft);border-radius:16px;padding:16px 18px;margin:20px 0 0}
+.focus h3{margin:0 0 4px;font-size:17px;font-weight:700}
 .focus p{margin:0;color:var(--mute)}
-.help{font-weight:400;color:var(--mute);font-size:15px;margin:-4px 0 8px}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.cta{background:var(--ink);color:#fff}
-input.name{width:100%;font:17px -apple-system,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;color:var(--ink);margin-bottom:16px}
-.priv{font-size:14px;color:var(--mute);margin:14px 0 0}
+.keep{font-size:15px;color:var(--mute);margin:18px 0 0}
 .trap{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
-.sent{font-size:14px;font-weight:600;margin:0 0 14px}.sent.ok{color:#1f7a4d}.sent.wait{color:var(--mute)}.sent.fail{color:#b4540a}.sent .retry{min-height:34px;padding:0 14px;font-size:14px;margin-left:10px;background:#fff;color:#b4540a;border:1.5px solid #b4540a}
+.sent{font-size:13px;font-weight:600;margin:4px 0 14px}.sent.ok{color:#1f7a4d}.sent.wait{color:var(--mute)}.sent.fail{color:var(--accT)}
+.sent .retry{min-height:44px;padding:0 16px;font-size:15px;margin-left:10px;background:#fff;color:var(--accT);border:1.5px solid var(--accT)}
 .note{font-size:13px;color:var(--mute);margin-top:28px;max-width:72ch}
-.note a{color:var(--or)}
-@media(max-width:600px){body.go .lede,body.go .brand{display:none}body.go .top{margin-bottom:14px}.tile{border-radius:12px}.bars div{grid-template-columns:96px 1fr 30px}.yes,.no{flex:1}}
-@media(prefers-reduced-motion:reduce){.fill,.bar i{transition:none}}
+body.inq .note{display:none}
+@media(max-width:600px){
+  body.inq h1,body.inq .lede,body.inq .brand{display:none}
+  body.inq .top{margin-bottom:12px}
+  .tile small .nm{display:none}
+  .tile b{padding-bottom:0}
+  body.end .tile b{padding-bottom:14px}
+  .focus{background:none;border-radius:0;border-top:1px solid var(--line);padding:16px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.fill,.tile,.ans{transition:none}.anim{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <div>
-      <p class="brand">Science Pitchers · Shipping Diploma, Åbo Akademi</p>
+      <p class="brand">Science Pitchers · Åbo Akademi</p>
       <h1>Will they say yes to your idea?</h1>
-      <p class="lede">Welcome. This short survey helps us see where we are now and what we want to learn together. 15 quick questions, about 3 minutes.</p>
+      <p class="lede">Welcome. This short survey helps us see where we are now and what we want to learn together. A 3-minute self-check: 15 statements, tap Yes or Not yet.</p>
     </div>
-    <div class="count" id="count">Start</div>
+    <div class="count" id="count"></div>
   </div>
 
   <div class="board" id="board" aria-label="Your PITCH board"></div>
+  <p class="boardNote" id="boardNote">Five areas, three questions each.</p>
 
   <section class="card" id="intro">
-    <p class="area">Before you start</p>
-    <p class="q" style="min-height:0">Which is closest to your work today?</p>
+    <p class="q" id="roleQ" style="margin-bottom:14px">Which is closest to your work today? Pick one.</p>
     <div class="roles" id="roles"></div>
+    <p class="err" id="roleErr"></p>
     <label class="l" for="ini">Your initials</label>
-    <input class="name" id="ini" maxlength="10" autocomplete="off" placeholder="e.g. Alexander Stubb = A.S.">
+    <p class="help">So Tarek knows which answers are yours. Example: A.S.</p>
+    <input class="name" id="ini" maxlength="10" autocomplete="off" autocapitalize="characters" placeholder="A.S.">
+    <p class="err" id="iniErr"></p>
     <label class="l" for="one">What's the one thing you want to get out of the session?</label>
-    <p class="help">Write it down. We'll come back to that.</p>
+    <p class="help">Optional. One line is enough. Write it down. We'll come back to that.</p>
     <textarea id="one"></textarea>
-    <div class="row" style="margin-top:18px"><button class="yes" id="bStart" disabled style="opacity:.5">Start</button></div>
+    <div class="btns" style="margin-top:18px"><button class="primary" id="bStart">Start</button></div>
     <p class="priv">Only Tarek Omran sees your answers. The group and the organisers see averages only.</p>
   </section>
 
   <section class="card hide" id="ask" aria-live="polite">
-    <p class="area" id="area"></p>
-    <p class="help" id="areaLine" style="margin:0 0 14px"></p>
-    <p class="q" id="q"></p>
-    <div class="btns" id="yn">
-      <button class="yes" id="bYes">Yes</button>
-      <button class="no" id="bNo">Not yet</button>
+    <div id="qBox">
+      <p class="area" id="area"></p>
+      <p class="help" id="areaLine"></p>
+      <p class="q" id="q"></p>
     </div>
-    <div class="opts hide" id="opts"></div>
-    <div class="row" style="margin-top:8px"><button class="ghost" id="bBack">Back</button></div>
-    <div class="bar"><i id="prog"></i></div>
-    <p class="hint" id="hint">Keys: Y for yes, N for not yet.</p>
+    <div class="btns">
+      <button class="ans" id="bYes">Yes</button>
+      <button class="ans" id="bNo">Not yet</button>
+    </div>
+    <div style="margin-top:8px"><button class="ghost" id="bBack">Back</button></div>
+    <p class="hint">Keys: Y for yes, N for not yet.</p>
   </section>
 
   <section class="card hide" id="share" aria-live="polite">
-    <p class="area">Done</p>
-    <p class="q" style="min-height:0">That's all 15.</p>
-    <div id="iniAgain" class="hide"><label class="l" for="ini2">Your initials</label>
-    <input class="name" id="ini2" maxlength="10" autocomplete="off" placeholder="e.g. Alexander Stubb = A.S."></div>
+    <p class="q" style="margin-bottom:18px">Ready for your result?</p>
     <div class="trap" aria-hidden="true"><label>Leave empty <input id="hp_check" name="hp_check" tabindex="-1" autocomplete="off"></label></div>
-    <div class="btns"><button class="yes" id="bShare">Share with Tarek and see my result</button></div>
-    <div class="row" style="margin-top:8px"><button class="ghost" id="bBack2">Back</button></div>
+    <div class="btns"><button class="primary" id="bShare">Share with Tarek</button></div>
+    <p class="help" style="margin:12px 0 0">You'll see your result straight away. Your answers go to Tarek only; the group sees averages.</p>
+    <div style="margin-top:8px"><button class="ghost" id="bBack2">Back</button></div>
   </section>
 
   <section class="card res hide" id="res" aria-live="polite">
-    <p class="score" id="score"></p>
     <h2 id="tier"></h2>
+    <p class="score" id="score"></p>
+    <p class="sent hide" id="sent"></p>
     <p id="tierText"></p>
-    <div class="bars" id="bars"></div>
     <div class="focus"><h3 id="workH"></h3><p id="workP"></p></div>
-    <p class="sent hide" id="sent" style="margin:18px 0 0"></p>
+    <p class="keep">Keep this page open. We'll look at the room's result together.</p>
+    <div style="margin-top:6px"><button class="ghost" id="bChange">Change my answers</button></div>
   </section>
 
-  <p class="note">Science Pitchers · PITCH readiness check for the Åbo Akademi Shipping Diploma, 15 Dec 2026. Data controller: Science Pitchers, Tarek Omran Oy (3098262-3), consult@tarekomran.com. Answers are stored in Google Workspace and deleted by 31 March 2027; to delete yours sooner, email your initials to consult@tarekomran.com.</p>
+  <p class="note">Science Pitchers · PITCH self-check for the Åbo Akademi Shipping Diploma, 15 Dec 2026. Data controller: Science Pitchers, Tarek Omran Oy (3098262-3), consult@tarekomran.com. Answers are stored in Google Workspace and deleted by 31 March 2027; to delete yours sooner, email your initials to consult@tarekomran.com.</p>
 </div>
 
 <script>
@@ -181,14 +196,13 @@ const T = [
   {n:"Full ahead", min:13, t:"You are ready for most rooms. Practise on the hardest listener you know, and help a colleague in the group with their pitch."}
 ];
 const N = Q.length, PER = 3;
-const SCORECARD = "pitch-shipping", VERSION = "2026-12-14";
+const SCORECARD = "pitch-shipping", VERSION = "2026-12-14b";
 const ENDPOINT = location.hostname === "localhost" ? "/mock" : "https://script.google.com/macros/s/AKfycbxE3dDZr6O8pGPf8sHQrhwQ3quIv71pxq9aKNurulFO1vfJv5rvuDgygDxoaT1jVx8w/exec";
 const COHORT = new URLSearchParams(location.search).get("c") || "abo-2026-12";
-// One ID per browser tab, so "Start again" updates the same row instead of adding a second one.
+// One ID per browser tab, so changing answers updates the same row instead of adding a second one.
 const SID = (()=>{ let v; try { v = sessionStorage.getItem("pitchSid"); } catch(e){}
   if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).toLowerCase(); try { sessionStorage.setItem("pitchSid", v); } catch(e){} }
   return v; })();
-const STARTED = new Date().toISOString();
 // Unsent payloads wait in this browser and retry, so a weak signal never loses answers.
 const OUTBOX = "pitchOutbox";
 function box(){ try { return JSON.parse(localStorage.getItem(OUTBOX) || "[]"); } catch(e){ return []; } }
@@ -230,94 +244,113 @@ setInterval(retryAll, 15000);
 window.addEventListener("online", retryAll);
 flush();
 const $ = id => document.getElementById(id);
-let ans = [], raw = [], i = 0, role = -1;
+// Progress lives in this tab, so a phone that sleeps or reloads picks up where it was.
+const SAVE = "pitchState";
+let st = {ans:[], i:0, role:-1, ini:"", one:"", stage:"intro", started:new Date().toISOString(), sent:false};
+try { Object.assign(st, JSON.parse(sessionStorage.getItem(SAVE) || "{}")); } catch(e){}
+function keep(){ try { sessionStorage.setItem(SAVE, JSON.stringify(st)); } catch(e){} }
 
-$("board").innerHTML = A.map((a,j)=>`<div class="tile" id="t${j}"><div class="fill"></div><b><span>${a.k}</span></b><small>${a.n}</small></div>`).join("");
-$("roles").innerHTML = R.map((r,j)=>`<button class="role" data-j="${j}"><b>${r.n}</b><span>${r.d}</span></button>`).join("");
+$("board").innerHTML = A.map((a,j)=>`<div class="tile" id="t${j}"><div class="fill"></div><b>${a.k}</b><small><span class="nm">${a.n} </span><span class="sc" id="sc${j}"></span></small></div>`).join("");
+$("roles").innerHTML = R.map((r,j)=>`<button class="role" data-j="${j}"><b>${r.n}</b>${r.d}</button>`).join("");
 $("roles").addEventListener("click", e=>{
-  const b=e.target.closest(".role"); if(!b) return;
-  role=+b.dataset.j;
-  document.querySelectorAll(".role").forEach(x=>x.classList.toggle("pick", x===b));
-  $("bStart").disabled=false; $("bStart").style.opacity=1;
+  const b = e.target.closest(".role"); if (!b) return;
+  st.role = +b.dataset.j; $("roleErr").textContent = ""; keep(); paintRoles();
 });
-$("bStart").addEventListener("click", ()=>{ document.body.classList.add("go"); $("intro").classList.add("hide"); show(); });
+function paintRoles(){ document.querySelectorAll(".role").forEach(x=>x.classList.toggle("pick", +x.dataset.j===st.role)); }
+$("ini").addEventListener("input", ()=>{ st.ini = $("ini").value.trim(); if (st.ini) $("iniErr").textContent = ""; keep(); });
+$("one").addEventListener("input", ()=>{ st.one = $("one").value.trim(); keep(); });
+$("bStart").addEventListener("click", ()=>{
+  if (st.role < 0){ $("roleErr").textContent = "Choose the one closest to your work."; $("roleQ").scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  if (!st.ini){ $("iniErr").textContent = "Add your initials first."; $("ini").focus(); return; }
+  go("ask");
+});
 
-function per(){ const s=[0,0,0,0,0]; ans.forEach((v,j)=>{ if(v) s[Q[j][0]]++; }); return s; }
+function stage(name){
+  st.stage = name; keep();
+  ["intro","ask","share","res"].forEach(s=>$(s).classList.toggle("hide", s!==name));
+  document.body.classList.toggle("go", name==="ask" || name==="share");
+  document.body.classList.toggle("inq", name!=="intro");
+  document.body.classList.toggle("end", name==="res");
+  $("boardNote").classList.toggle("hide", name!=="intro");
+  $("count").textContent = name==="intro" ? "" : name==="ask" ? (st.i+1)+" of "+N : "Done";
+  window.scrollTo(0,0);
+}
+function go(name){ stage(name); if (name==="ask") show(); paint(); }
+function answered(j){ return typeof st.ans[j] === "boolean"; }
+function per(){ const s=[0,0,0,0,0]; st.ans.forEach((v,j)=>{ if(v===true) s[Q[j][0]]++; }); return s; }
 function paint(){
-  const s = per();
+  const s = per(), end = st.stage==="res";
   A.forEach((a,j)=>{
     const t = $("t"+j);
-    t.querySelector(".fill").style.height = (s[j]/PER*100)+"%";
-    t.classList.toggle("full", s[j]===PER);
-    t.classList.toggle("done", Q.every((q,k)=>q[0]!==j || k<i));   // the letter lights up once its three questions are answered
-    t.classList.toggle("on", i<N && role>=0 && $("intro").classList.contains("hide") && Q[i][0]===j);
+    const done = Q.every((q,k)=>q[0]!==j || answered(k));
+    t.classList.toggle("on", st.stage==="ask" && Q[st.i][0]===j);
+    t.classList.toggle("done", !end && st.stage!=="intro" && done && !(st.stage==="ask" && Q[st.i][0]===j));
+    t.classList.toggle("top", end && s[j]===PER);
+    t.querySelector(".fill").style.height = end ? (s[j]/PER*100)+"%" : "0";
+    $("sc"+j).textContent = s[j]+"/"+PER;
   });
 }
 function show(){
-  paint();
-  $("prog").style.width = (i/N*100)+"%";
-  if (i >= N) return askShare();
-  $("ask").classList.remove("hide"); $("res").classList.add("hide");
-  $("count").textContent = (i+1)+" of "+N;
-  const q = Q[i], sit = q.length>2;
-  $("area").textContent = A[q[0]].k+" · "+A[q[0]].n+(sit?" · situation":"");
-  $("areaLine").textContent = A[q[0]].d;
+  const q = Q[st.i];
+  $("count").textContent = (st.i+1)+" of "+N;
+  $("area").textContent = A[q[0]].k+" · "+A[q[0]].n;
+  const first = st.i===0 || Q[st.i-1][0]!==q[0];
+  $("areaLine").textContent = first ? A[q[0]].d : "";
+  $("areaLine").classList.toggle("hide", !first);
   $("q").textContent = q[1];
-  $("yn").classList.toggle("hide", sit);
-  $("opts").classList.toggle("hide", !sit);
-  $("hint").textContent = sit ? "Pick what you would most likely do, not the textbook answer." : "Keys: Y for yes, N for not yet.";
-  if (sit) $("opts").innerHTML = q[2].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("");
+  $("bYes").classList.toggle("was", st.ans[st.i]===true);
+  $("bNo").classList.toggle("was", st.ans[st.i]===false);
+  const box = $("qBox"); box.classList.remove("anim"); void box.offsetWidth; box.classList.add("anim");
+  paint();
 }
 let lastTap = 0;
-function answer(v){ const now = Date.now(); if (i>=N || now - lastTap < 350) return; lastTap = now; ans[i]=v; i++; show(); } // a quick double tap must not skip the next question
-$("opts").addEventListener("click", e=>{ const b=e.target.closest(".opt"); if(!b) return; raw[i] = "abcd"[+b.dataset.j]; answer(+b.dataset.j===Q[i][3]); });
-function askShare(){
-  $("ask").classList.add("hide"); $("share").classList.remove("hide"); $("count").textContent = "Done";
-  $("iniAgain").classList.toggle("hide", !!$("ini").value.trim());
+function answer(v, btn){
+  const now = Date.now(); if (st.stage!=="ask" || now - lastTap < 350) return; lastTap = now;   // a quick double tap must not skip a question
+  btn.classList.add("flash");
+  setTimeout(()=>{
+    btn.classList.remove("flash");
+    st.ans[st.i] = v; st.i++; keep();
+    if (st.i >= N){ st.i = N-1; go("share"); } else show();
+  }, 140);
 }
-$("bBack2").addEventListener("click", ()=>{ $("share").classList.add("hide"); i--; ans.length = i; show(); });
-$("bShare").addEventListener("click", ()=>{ if (!$("ini").value.trim()) $("ini").value = $("ini2").value; $("share").classList.add("hide"); result(); });
+$("bYes").addEventListener("click", e=>answer(true, e.currentTarget));
+$("bNo").addEventListener("click", e=>answer(false, e.currentTarget));
+$("bBack").addEventListener("click", ()=>{ if (st.i>0){ st.i--; keep(); show(); } else go("intro"); });
+$("bBack2").addEventListener("click", ()=>go("ask"));
+$("bShare").addEventListener("click", ()=>{ st.sent = false; go("res"); result(); });
+$("bChange").addEventListener("click", ()=>{ st.i = N-1; go("ask"); });
 function tierOf(n){ return T.filter(t=>n>=t.min).pop(); }
 function result(){
   const s = per(), tot = s.reduce((a,b)=>a+b,0), tr = tierOf(tot);
-  $("ask").classList.add("hide"); $("res").classList.remove("hide");
-  $("count").textContent = "Done";
-  $("score").textContent = tot+" of "+N;
   $("tier").textContent = tr.n;
+  $("score").textContent = tot+" of "+N;
   $("tierText").textContent = tr.t;
-  $("bars").innerHTML = A.map((a,j)=>`<div>${a.n}<i><u style="width:0"></u></i><span>${s[j]}/${PER}</span></div>`).join("");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>$("bars").querySelectorAll("u").forEach((u,j)=>u.style.width=(s[j]/PER*100)+"%")));
   const order = s.map((v,j)=>[v,j]);
   const best = order.slice().sort((a,b)=>b[0]-a[0]||a[1]-b[1])[0];
   const work = order.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0];
   $("workH").textContent = work[0]===PER ? "Every area is full" : "Your focus: "+A[work[1]].n;
   $("workP").textContent = work[0]===PER ? "Bring your hardest question to the session." : A[work[1]].tip;
-  sendResult(s, tot, tr, best, work);
+  paint();
+  if (!st.sent){ st.sent = true; keep(); sendResult(s, tot, tr, best, work); }
 }
 function sendResult(s, tot, tr, best, work){
   const d = {action:"submit", scorecard_id:SCORECARD, scorecard_version:VERSION, cohort:COHORT, submission_id:SID,
     website:$("hp_check").value, consent_share:"yes", consent_text_version:"2026-12-14", is_test: COHORT === "test" ? "yes" : "no",
-    started_at:STARTED, duration_sec:Math.round((Date.now() - Date.parse(STARTED)) / 1000),
-    initials:$("ini").value.trim(), role:R[role].n, session_wish:$("one").value.trim(),
+    started_at:st.started, duration_sec:Math.round((Date.now() - Date.parse(st.started)) / 1000),
+    initials:st.ini, role:R[st.role].n, session_wish:st.one,
     total:tot, band:tr.n, strongest:A[best[1]].n, weakest:A[work[1]].n};
   A.forEach((a,j)=>{ d["score_"+a.k] = s[j]; });
-  Q.forEach((q,j)=>{ const k = String(j+1).padStart(2,"0");
-    d["q"+k] = q.length > 2 ? raw[j] : (ans[j] ? "yes" : "no"); d["p"+k] = ans[j] ? 1 : 0; });
+  Q.forEach((q,j)=>{ const k = String(j+1).padStart(2,"0"); d["q"+k] = st.ans[j] ? "yes" : "no"; d["p"+k] = st.ans[j] ? 1 : 0; });
   send(d, $("sent"), "Sent to Tarek.");
 }
-$("bYes").addEventListener("click",()=>answer(true));
-$("bNo").addEventListener("click",()=>answer(false));
-$("bBack").addEventListener("click",()=>{
-  if(i>0){ i--; ans.length=i; show(); }
-  else { document.body.classList.remove("go"); $("ask").classList.add("hide"); $("intro").classList.remove("hide"); $("count").textContent="Start"; paint(); }
-});
 document.addEventListener("keydown",e=>{
-  if (e.target.tagName==="BUTTON" && (e.key===" "||e.key==="Enter")) return;
-  if (e.target.tagName==="TEXTAREA" || $("ask").classList.contains("hide") || $("yn").classList.contains("hide")) return;
-  if (e.key==="y"||e.key==="Y") answer(true);
-  if (e.key==="n"||e.key==="N") answer(false);
+  if (st.stage!=="ask" || /TEXTAREA|INPUT/.test(e.target.tagName)) return;
+  if (e.key==="y"||e.key==="Y") answer(true, $("bYes"));
+  if (e.key==="n"||e.key==="N") answer(false, $("bNo"));
 });
-paint();
+// restore after a reload or a sleeping phone
+$("ini").value = st.ini; $("one").value = st.one; paintRoles();
+if (st.stage==="res"){ go("res"); result(); } else go(st.stage);
 }
 </script>
 </body>
