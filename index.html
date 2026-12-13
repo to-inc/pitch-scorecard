@@ -70,6 +70,7 @@ textarea{width:100%;font:17px/1.45 -apple-system,system-ui,sans-serif;border:1.5
 .cta{background:var(--ink);color:#fff}
 input.name{width:100%;font:17px -apple-system,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;color:var(--ink);margin-bottom:16px}
 .priv{font-size:14px;color:var(--mute);margin:14px 0 0}
+.trap{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 .sent{font-size:14px;font-weight:600;margin:0 0 14px}.sent.ok{color:#1f7a4d}.sent.wait{color:var(--mute)}.sent.fail{color:#b4540a}.sent .retry{min-height:34px;padding:0 14px;font-size:14px;margin-left:10px;background:#fff;color:#b4540a;border:1.5px solid #b4540a}
 .note{font-size:13px;color:var(--mute);margin-top:28px;max-width:72ch}
 .note a{color:var(--or)}
@@ -121,6 +122,7 @@ input.name{width:100%;font:17px -apple-system,system-ui,sans-serif;border:1.5px 
     <p class="q" style="min-height:0">That's all 15.</p>
     <div id="iniAgain" class="hide"><label class="l" for="ini2">Your initials</label>
     <input class="name" id="ini2" maxlength="10" autocomplete="off" placeholder="e.g. Alexander Stubb = A.S."></div>
+    <div class="trap" aria-hidden="true"><label>Leave empty <input id="hp_check" name="hp_check" tabindex="-1" autocomplete="off"></label></div>
     <div class="btns"><button class="yes" id="bShare">Share with Tarek and see my result</button></div>
     <div class="row" style="margin-top:8px"><button class="ghost" id="bBack2">Back</button></div>
   </section>
@@ -292,7 +294,7 @@ function result(){
 }
 function sendResult(s, tot, tr, best, work){
   const d = {action:"submit", scorecard_id:SCORECARD, scorecard_version:VERSION, cohort:COHORT, submission_id:SID,
-    consent_share:"yes", consent_text_version:"2026-12-14", is_test: COHORT === "test" ? "yes" : "no",
+    website:$("hp_check").value, consent_share:"yes", consent_text_version:"2026-12-14", is_test: COHORT === "test" ? "yes" : "no",
     started_at:STARTED, duration_sec:Math.round((Date.now() - Date.parse(STARTED)) / 1000),
     initials:$("ini").value.trim(), role:R[role].n, session_wish:$("one").value.trim(),
     total:tot, band:tr.n, strongest:A[best[1]].n, weakest:A[work[1]].n};
