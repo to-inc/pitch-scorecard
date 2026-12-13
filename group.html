@@ -55,7 +55,7 @@ async function load(){
   try{
     const r = await fetch(ENDPOINT+"?action=group&scorecard_id=pitch-shipping&cohort="+encodeURIComponent(COHORT)+"&key="+encodeURIComponent(KEY));
     const g = await r.json();
-    if (!g.ok){ $("sub").textContent = g.error === "bad key" ? "This link is missing its key. Open the projector link from Tarek's notes." : "Can't load the answers right now. Retrying..."; return; }
+    if (!g.ok){ $("sub").textContent = g.error === "bad key" ? "This link is missing its key. Open the projector link from Tarek's notes." : "Can't load the answers right now. Retrying..."; $("waitBox").classList.add("hide"); return; }
     $("sub").textContent = g.count + " of " + EXPECTED + " have shared. Group average, no names.";
     if (!g.areas){ $("wait").textContent = "The picture appears once " + g.min + " people have shared. Not done yet? Open:"; $("waitBox").classList.remove("hide"); $("bands").innerHTML = ""; $("bandsH").classList.add("hide"); return; }
     $("waitBox").classList.add("hide"); $("bandsH").classList.remove("hide");
