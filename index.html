@@ -12,7 +12,7 @@
    TOKENS spacing, radius, shadow, motion and focus ring follow Astryx neutral light
    TYPE system font; five sizes 13 / 15 / 17 / 22 / 34; headings 700
    LAYOUT one column; letter board max 560px; on phones the title hides during questions */
-:root{color-scheme:light;--bg:#fff;--surface:#fff;--soft:#f5f5f7;--ink:#16213e;--onInk:#fff;--mute:#636366;--line:#e5e5ea;--acc:#f26b2a;--onAcc:#16213e;--accT:#c2410c;--accS:#fdece3;--ok:#1f7a4d;
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--soft:#f5f5f7;--ink:#16213e;--onInk:#fff;--mute:#636366;--line:#e5e5ea;--acc:#f26b2a;--onAcc:#16213e;--accT:#c2410c;--accS:#fdece3;--ok:#1f7a4d;--err:#b42318;
   /* from Astryx (meta/astryx, neutral light): 4px spacing grid, radius scale, shadow-low, motion tempo, focus ring */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;
   --r-el:10px;--r-box:12px;--r-page:28px;
@@ -24,20 +24,20 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 48px}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3) var(--s6);margin-bottom:var(--s5)}
-.brand{font-weight:600;font-size:13px;color:var(--mute);margin:0 0 6px}
+.brand{font-weight:600;font-size:15px;color:var(--mute);margin:0 0 6px}
 h1{font-size:34px;line-height:1.1;letter-spacing:-.022em;margin:0;font-weight:700;text-wrap:balance}
 .lede{color:var(--mute);margin:8px 0 0;max-width:56ch;font-size:17px}
 .count{font-weight:600;color:var(--mute);white-space:nowrap;font-size:15px}
 .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2);max-width:560px;margin-bottom:var(--s2)}
-.tile{position:relative;border-radius:var(--r-box);background:var(--soft);aspect-ratio:1;overflow:hidden;border:1px solid var(--line);transition:opacity var(--med) var(--ease),box-shadow var(--fast) var(--ease)}
+.tile{position:relative;border-radius:var(--r-box);background:var(--soft);aspect-ratio:1;overflow:hidden;border:0;pointer-events:none;transition:opacity var(--med) var(--ease),box-shadow var(--fast) var(--ease)}
 .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--acc);transition:height var(--med-max) var(--ease)}
 .tile b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,7vw,48px);font-weight:700;line-height:1;padding-bottom:12px}
 .tile small{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;font-weight:600;color:var(--mute)}
 .tile small .sc{display:none}
-.boardNote{font-size:13px;color:var(--mute);margin:0 0 var(--s5)}
+.boardNote{font-size:15px;color:var(--mute);margin:0 0 var(--s5)}
 /* during questions: one letter at a time; a finished area turns solid */
 body.go .tile{opacity:.1}
-body.go .tile.on{opacity:1;box-shadow:0 0 0 1.5px var(--acc)}
+body.go .tile.on{opacity:1}
 body.go .tile.done{opacity:1}
 body.go .tile.done .fill{height:100%!important}
 .tile.done b,.tile.done small,.tile.top b,.tile.top small{color:var(--onAcc)}
@@ -46,52 +46,61 @@ body.end .tile{opacity:1}
 body.end .tile small .sc{display:inline}
 body.end .tile small{color:var(--ink)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-page);padding:clamp(20px,4vw,32px);box-shadow:var(--shadow)}
-.area{font-weight:600;color:var(--accT);margin:0 0 var(--s1);font-size:15px}
+.area{font-weight:600;color:var(--ink);margin:0 0 var(--s1);font-size:15px}
 .help{color:var(--mute);font-size:15px;margin:0 0 var(--s2)}
 .q{font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.022em;margin:0 0 var(--s6);text-wrap:balance}
 .anim{animation:rise var(--med-min) var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .btns{display:flex;flex-wrap:wrap;gap:var(--s3)}
-button{font:600 17px -apple-system,system-ui,sans-serif;min-height:52px;padding:0 var(--s6);border-radius:999px;border:0;cursor:pointer;color:var(--ink);background:var(--soft)}
+button{touch-action:manipulation;font:600 17px -apple-system,system-ui,sans-serif;min-height:52px;padding:0 var(--s6);border-radius:999px;border:0;cursor:pointer;color:var(--ink);background:var(--soft)}
 .primary{background:var(--ink);color:var(--onInk)}
-.ans{flex:1;min-width:130px;transition:background var(--fast) var(--ease),color var(--fast) var(--ease)}
-.ans.was{box-shadow:inset 0 0 0 2px var(--acc)}
+.ans{flex:1;min-width:130px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink);transition:background var(--fast) var(--ease),color var(--fast) var(--ease)}
+.ans.was{box-shadow:inset 0 0 0 3px var(--acc)}
 .ans.flash{background:var(--acc);color:var(--onAcc)}
-.ghost{background:transparent;color:var(--mute);padding:0 var(--s3);min-height:44px}
+.secondary{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);min-height:44px;padding:0 var(--s5);font-size:16px}
+.back{margin-top:var(--s5)}
+button:active,.role:active{transform:scale(.98);filter:brightness(.93)}
 button:focus-visible,.role:focus-visible,textarea:focus-visible,input:focus-visible{outline:var(--focus);outline-offset:var(--focus-off)}
 @media(hover:hover){button:hover{filter:brightness(.97)}.primary:hover{filter:brightness(1.15)}}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--s2);margin-bottom:var(--s6)}
 .role{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:var(--r-el);padding:var(--s3) var(--s4);background:var(--surface);min-height:52px;font-size:15px;line-height:1.4;color:var(--mute);position:relative}
 .role b{display:block;font-size:17px;color:var(--ink);font-weight:600}
-.role.pick{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--accS);padding-right:44px}
-.role.pick::after{content:"\2713";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:700;font-size:20px;color:var(--accT)}
+.role{padding-right:48px}
+.role::after{content:"";position:absolute;right:16px;top:50%;width:20px;height:20px;margin-top:-10px;border:1.5px solid #aeaeb2;border-radius:50%;box-sizing:border-box}
+.role.pick{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--accS)}
+.role.pick::after{content:"\2713";border:0;width:auto;height:auto;margin-top:0;transform:translateY(-50%);font-weight:700;font-size:20px;line-height:1;color:var(--accT)}
 label.l{display:block;font-weight:600;margin:var(--s1) 0 2px;font-size:17px}
 input.name,textarea{width:100%;font:17px/1.4 -apple-system,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:var(--r-el);padding:var(--s3) var(--s4);color:var(--ink);background:var(--surface)}
 input.name{min-height:48px;margin-bottom:var(--s4);max-width:220px}
-input[aria-invalid=true]{border-color:var(--accT)}
+input[aria-invalid=true]{border-color:var(--err)}
 textarea{resize:vertical;min-height:72px}
-.err{color:var(--accT);font-size:15px;font-weight:600;margin:calc(-1*var(--s2)) 0 var(--s4)}
+.err{color:var(--err);font-size:15px;font-weight:600;margin:calc(-1*var(--s2)) 0 var(--s4)}
 .err:empty{display:none}
 .hint{font-size:13px;color:var(--mute);margin:14px 0 0}
 @media(hover:none){.hint{display:none}}
 .hide{display:none!important}
-.res h2{font-size:clamp(34px,6vw,56px);line-height:1;letter-spacing:-.022em;margin:0 0 6px;font-weight:700}
-.res .score{font-size:22px;font-weight:600;color:var(--mute);margin:0}
-.res p{max-width:60ch}
-.focus{background:var(--soft);border-radius:var(--r-box);padding:var(--s4) var(--s5);margin:var(--s5) 0 0}
-.focus h3{margin:0 0 4px;font-size:17px;font-weight:700}
-.focus p{margin:0;color:var(--mute)}
-.keep{font-size:15px;color:var(--mute);margin:18px 0 0}
+.res h2{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.022em;margin:0 0 var(--s2);font-weight:700}
+.res .score{font-size:22px;font-weight:600;color:var(--ink);margin:0}
+.res p{max-width:60ch;line-height:1.5}
+#tierText{margin:var(--s5) 0 0}
+.focus{background:var(--soft);border-radius:var(--r-box);padding:var(--s5);margin:var(--s6) 0 0}
+.focus h3{margin:0 0 var(--s2);font-size:17px;font-weight:700}
+.focus p{margin:0;color:var(--ink)}
+.focus ul{margin:var(--s2) 0 0;padding-left:1.2em;line-height:1.5}
+.focus li{margin:var(--s1) 0 0}
+.focus li::marker{color:var(--accT)}
+.keep{font-size:17px;color:var(--ink);line-height:1.5;margin:var(--s6) 0 var(--s4)}
 .trap{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
-.sent{font-size:13px;font-weight:600;margin:4px 0 14px}.sent.ok{color:var(--ok)}.sent.wait{color:var(--mute)}.sent.fail{color:var(--accT)}
-.sent .retry{min-height:44px;padding:0 16px;font-size:15px;margin-left:var(--s3);background:var(--surface);color:var(--accT);border:1.5px solid var(--accT)}
+.sent{font-size:15px;font-weight:600;margin:var(--s2) 0 0}.sent.ok{color:var(--ok)}.sent.wait{color:var(--mute)}.sent.fail{color:var(--accT)}
+.sent .retry{display:flex;align-items:center;margin:var(--s2) 0 0;min-height:44px;padding:0 var(--s5);font-size:16px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 @media(max-width:600px){
   body.inq h1,body.inq .lede,body.inq .brand{display:none}
   body.inq .top{margin-bottom:12px}
   .tile small .nm{display:none}
   .tile b{padding-bottom:0}
   body.end .tile b{padding-bottom:14px}
-  .focus{background:none;border-radius:0;border-top:1px solid var(--line);padding:16px 0 0}
+  .focus{background:none;border-radius:0;border-top:1px solid var(--line);padding:var(--s5) 0 0}
+  .primary{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -134,7 +143,7 @@ textarea{resize:vertical;min-height:72px}
       <button class="ans" id="bYes">Yes</button>
       <button class="ans" id="bNo">Not yet</button>
     </div>
-    <div style="margin-top:var(--s2)"><button class="ghost" id="bBack">Back</button></div>
+    <button class="secondary back" id="bBack">&larr; Back</button>
     <p class="hint">Keys: Y for yes, N for not yet.</p>
   </section>
 
@@ -143,7 +152,7 @@ textarea{resize:vertical;min-height:72px}
     <div class="trap" aria-hidden="true"><label>Leave empty <input id="hp_check" name="hp_check" tabindex="-1" autocomplete="off"></label></div>
     <div class="btns"><button class="primary" id="bShare">Share with Tarek</button></div>
     <p class="help" style="margin:var(--s3) 0 0">You'll see your result straight away. Your answers go to Tarek only; the group sees averages.</p>
-    <div style="margin-top:var(--s2)"><button class="ghost" id="bBack2">Back</button></div>
+    <button class="secondary back" id="bBack2">&larr; Back</button>
   </section>
 
   <section class="card res hide" id="res" aria-live="polite">
@@ -151,9 +160,9 @@ textarea{resize:vertical;min-height:72px}
     <p class="score" id="score"></p>
     <p class="sent hide" id="sent" role="status"></p>
     <p id="tierText"></p>
-    <div class="focus"><h3 id="workH"></h3><p id="workP"></p></div>
+    <div class="focus"><h3 id="workH"></h3><p id="workP"></p><ul id="workL"></ul></div>
     <p class="keep">Keep this page open. We'll look at the room's result together.</p>
-    <div style="margin-top:6px"><button class="ghost" id="bChange">Change my answers</button></div>
+    <button class="secondary" id="bChange">Change my answers</button>
   </section>
 
 </div>
@@ -168,11 +177,11 @@ const R = [
   {n:"Technical and Strategy", d:"Shipyard, newbuilds, long-term plans"}
 ];
 const A = [
-  {k:"P", n:"Presence", d:"How you come across: your voice, your body, your pauses and your connection with people.", tip:"In your next meeting, stop for two full seconds after your main point. It feels long to you and normal to everyone else."},
-  {k:"I", n:"Insight", d:"Knowing your audience and exactly what you want them to say yes to.", tip:"Before your next talk, write down two things about the people you'll be speaking to: what they worry about most, and what you want them to say yes to."},
-  {k:"T", n:"Translation", d:"Making your idea simple and clear, so any listener can understand it.", tip:"Explain your diploma project to someone at home in one sentence. If they ask \"what does that mean?\", make it simpler and try again."},
-  {k:"C", n:"Captivate", d:"Catching attention with a strong start, real stories, analogies and numbers.", tip:"Find one real moment from work that shows the problem you want to fix. Tell it in under a minute, then give the number that shows how big it is."},
-  {k:"H", n:"Humanise", d:"Being honest about the risks, handling pushback well and involving the people affected.", tip:"This week, ask two people who will be affected by your idea what worries them. Use their words when you present."}
+  {k:"P", n:"Presence", d:"How you come across: your voice, your body, your pauses and your connection with people.", tip:["In your next meeting, after your main point:", "Stop for two full seconds", "It will feel long to you, and normal to everyone else"]},
+  {k:"I", n:"Insight", d:"Knowing your audience and exactly what you want them to say yes to.", tip:["Before your next talk, write down:", "What your listeners worry about most", "What you want them to say yes to"]},
+  {k:"T", n:"Translation", d:"Making your idea simple and clear, so any listener can understand it.", tip:["Try this at home tonight:", "Explain your diploma project in one sentence", "If they ask \"what does that mean?\", make it simpler", "Try again until it clicks"]},
+  {k:"C", n:"Captivate", d:"Catching attention with a strong start, real stories, analogies and numbers.", tip:["Prepare one short story:", "A real moment from work that shows the problem", "Tell it in under a minute", "End with the number that shows how big it is"]},
+  {k:"H", n:"Humanise", d:"Being honest about the risks, handling pushback well and involving the people affected.", tip:["This week:", "Ask two people affected by your idea what worries them", "Use their words when you present"]}
 ];
 // [area, statement]. Every "Yes" is the good answer.
 const Q = [
@@ -274,8 +283,9 @@ function stage(name){
   document.body.classList.toggle("go", name==="ask" || name==="share");
   document.body.classList.toggle("inq", name!=="intro");
   document.body.classList.toggle("end", name==="res");
-  $("boardNote").classList.toggle("hide", name!=="intro");
-  $("count").textContent = name==="intro" ? "" : name==="ask" ? (st.i+1)+" of "+N : "Done";
+  $("boardNote").classList.toggle("hide", name!=="intro" && name!=="res");
+  $("boardNote").textContent = name==="res" ? "Your score per area, out of 3." : "Five areas, three questions each.";
+  $("count").textContent = name==="ask" ? (st.i+1)+" of "+N : "";
   window.scrollTo(0,0);
 }
 function go(name){ stage(name); if (name==="ask") show(); paint(); }
@@ -335,7 +345,9 @@ function result(){
   const best = order.slice().sort((a,b)=>b[0]-a[0]||a[1]-b[1])[0];
   const work = order.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0];
   $("workH").textContent = work[0]===PER ? "Every area is full" : "Your focus: "+A[work[1]].n;
-  $("workP").textContent = work[0]===PER ? "Bring your hardest question to the session." : A[work[1]].tip;
+  const tip = work[0]===PER ? ["Bring your hardest question to the session."] : A[work[1]].tip;
+  $("workP").textContent = tip[0];
+  $("workL").innerHTML = tip.slice(1).map(x=>"<li>"+x+"</li>").join("");
   paint();
   if (!st.sent){ st.sent = true; keep(); sendResult(s, tot, tr, best, work); }
 }
