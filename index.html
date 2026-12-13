@@ -84,7 +84,7 @@ input.name{width:100%;font:17px -apple-system,system-ui,sans-serif;border:1.5px 
     <div>
       <p class="brand">Science Pitchers · Shipping Diploma, Åbo Akademi</p>
       <h1>Will they say yes to your idea?</h1>
-      <p class="lede">15 quick questions about how you talk about your ideas today. About 3 minutes.</p>
+      <p class="lede">Welcome. This short survey helps us see where we are now and what we want to learn together. 15 quick questions, about 3 minutes.</p>
     </div>
     <div class="count" id="count">Start</div>
   </div>
@@ -106,6 +106,7 @@ input.name{width:100%;font:17px -apple-system,system-ui,sans-serif;border:1.5px 
 
   <section class="card hide" id="ask" aria-live="polite">
     <p class="area" id="area"></p>
+    <p class="help" id="areaLine" style="margin:0 0 14px"></p>
     <p class="q" id="q"></p>
     <div class="btns" id="yn">
       <button class="yes" id="bYes">Yes</button>
@@ -149,11 +150,11 @@ const R = [
   {n:"Technical and Strategy", d:"Shipyard, newbuilds, long-term plans"}
 ];
 const A = [
-  {k:"P", n:"Presence", tip:"In your next meeting, stop for two full seconds after your main point. It feels long to you and normal to everyone else."},
-  {k:"I", n:"Insight", tip:"Before your next talk with your boss, write down two things: what they worry about most, and what you want them to say yes to."},
-  {k:"T", n:"Translation", tip:"Explain your diploma project to someone at home in one sentence. If they ask \"what does that mean?\", make it simpler and try again."},
-  {k:"C", n:"Captivate", tip:"Find one real moment from work that shows the problem you want to fix. Tell it in under a minute, then give the number that shows how big it is."},
-  {k:"H", n:"Humanise", tip:"This week, ask two people who will be affected by your idea what worries them. Use their words when you present."}
+  {k:"P", n:"Presence", d:"How you come across: your voice, your body, your pauses and your connection with people.", tip:"In your next meeting, stop for two full seconds after your main point. It feels long to you and normal to everyone else."},
+  {k:"I", n:"Insight", d:"Knowing your audience and exactly what you want them to say yes to.", tip:"Before your next talk with your boss, write down two things: what they worry about most, and what you want them to say yes to."},
+  {k:"T", n:"Translation", d:"Making your idea simple and clear, so any listener can understand it.", tip:"Explain your diploma project to someone at home in one sentence. If they ask \"what does that mean?\", make it simpler and try again."},
+  {k:"C", n:"Captivate", d:"Catching attention with a strong start, real stories, analogies and numbers.", tip:"Find one real moment from work that shows the problem you want to fix. Tell it in under a minute, then give the number that shows how big it is."},
+  {k:"H", n:"Humanise", d:"Being honest about the risks, handling pushback well and involving the people affected.", tip:"This week, ask two people who will be affected by your idea what worries them. Use their words when you present."}
 ];
 // [area, statement]. Every "Yes" is the good answer.
 const Q = [
@@ -165,12 +166,12 @@ const Q = [
   [1,"I explain the same idea differently to the crew and to managers."],
   [2,"I can explain my diploma project in one clear sentence."],
   [2,"If my 20 minutes are cut to 3, I know exactly what I need to say."],
-  [2,"I explain new ideas with everyday work examples and comparisons my audience already knows."],
+  [2,"I explain new ideas with analogies and metaphors my audience already knows from their own work or daily life."],
   [3,"I plan my first sentence to hook people, so they want to hear more."],
   [3,"I tell a short, real story from work or from my audience's world to make my point."],
   [3,"I use relevant numbers to show how big the problem is and why my idea matters."],
   [4,"I name the risks of my idea clearly."],
-  [4,"When someone pushes back, I name their worries before they do, and I ask questions to find the real reason."],
+  [4,"When I expect pushback, I name people's worries before they do, and I ask questions to find the real reason."],
   [4,"Before I present, I ask the people who do the work how it goes today and what they think of my idea."]
 ];
 const T = [
@@ -260,6 +261,7 @@ function show(){
   $("count").textContent = (i+1)+" of "+N;
   const q = Q[i], sit = q.length>2;
   $("area").textContent = A[q[0]].k+" · "+A[q[0]].n+(sit?" · situation":"");
+  $("areaLine").textContent = A[q[0]].d;
   $("q").textContent = q[1];
   $("yn").classList.toggle("hide", sit);
   $("opts").classList.toggle("hide", !sit);
