@@ -286,8 +286,9 @@ function result(){
   const order = s.map((v,j)=>[v,j]);
   const best = order.slice().sort((a,b)=>b[0]-a[0]||a[1]-b[1])[0];
   const work = order.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0];
-  $("bestH").textContent = "Strongest: "+A[best[1]].n+" ("+best[0]+" of "+PER+")";
-  $("bestP").textContent = best[0] ? "Use it on purpose: let it carry the weaker parts of your case." : "No area stands out yet, so every change from here counts.";
+  const even = best[0] === work[0];
+  $("bestH").textContent = even ? "Even across all five ("+best[0]+" of "+PER+" each)" : "Strongest: "+A[best[1]].n+" ("+best[0]+" of "+PER+")";
+  $("bestP").textContent = even ? "No area stands out, so start with the one below." : "Use it on purpose: let it carry the weaker parts of your case.";
   $("workH").textContent = "Your focus on Tuesday: "+A[work[1]].n+" ("+work[0]+" of "+PER+")";
   $("workP").textContent = work[0]===PER ? "Every area is full. Bring your hardest question to the session." : A[work[1]].tip;
   $("promise").innerHTML = "";
