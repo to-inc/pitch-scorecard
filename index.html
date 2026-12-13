@@ -4,20 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The PITCH Scorecard</title>
-<meta name="claude:search" content="A short readiness check for people in shipping who need a yes for an idea at work: pick your role, then answer 15 yes or not yet statements across Presence, Insight, Translation, Captivate and Humanize. Five letters fill as you answer, and the result shows your level, strongest area and one tip. Made for the Åbo Akademi Shipping Diploma session.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A short readiness check for people in shipping who need a yes for an idea at work: pick your role, then answer 15 yes or not yet statements across Presence, Insight, Translation, Captivate and Humanise. Five letters fill as you answer, and the result shows your level, strongest area and one tip. Made for the Åbo Akademi Shipping Diploma session.">
 <style>
 /* VOICE calm, respectful, senior; a readiness check for your May case, never a test
    IDEA a bridge console: five channels, P I T C H, that light up as you answer
    PICTURE five tall letter tiles whose orange fill rises with each good answer
    COLOUR white ground, ink navy #16213e, Science Pitchers orange #f26b2a, Baltic blue #0a5c8a support
-   TYPE Outfit 800 for letters and titles, Outfit 400 for text
+   TYPE system font (SF on Apple), 800 for letters and titles, 400 for text; no web font, so nothing loads before consent
    LAYOUT laptop: title row, letter board full width, card under it; phone: same order, stacked */
 :root{color-scheme:light;--bg:#fff;--soft:#f5f5f7;--card:#fff;--ink:#16213e;--mute:#6b7085;--line:#e6e7ee;--or:#f26b2a;--orS:#fde9de;--sea:#0a5c8a;--seaS:#e8f1f7}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,-apple-system,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 56px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:24px}
 .brand{font-weight:700;font-size:14px;color:var(--sea);margin:0 0 8px}
@@ -37,7 +35,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .area{font-weight:600;color:var(--or);margin:0 0 6px;font-size:15px}
 .q{font-size:clamp(22px,3.2vw,30px);line-height:1.22;font-weight:600;margin:0 0 24px;letter-spacing:-.01em;text-wrap:balance;min-height:2.4em}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-button,.cta{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button,.cta{font:600 17px -apple-system,system-ui,sans-serif;min-height:52px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .yes{background:var(--or);color:#fff;min-width:140px}
 .no{background:var(--orS);color:var(--ink);min-width:140px}
 .ghost{background:transparent;color:var(--mute);padding:0 12px}
@@ -50,7 +48,7 @@ button:hover{filter:brightness(1.05)}
 .role.pick{border-color:var(--or);background:var(--orS)}
 .opts{display:grid;gap:10px;margin-bottom:6px}
 label.l{display:block;font-weight:600;margin:4px 0 8px}
-textarea{width:100%;font:17px/1.45 Outfit,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;resize:vertical;min-height:84px;color:var(--ink)}
+textarea{width:100%;font:17px/1.45 -apple-system,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;resize:vertical;min-height:84px;color:var(--ink)}
 .bar{height:6px;border-radius:9px;background:var(--line);margin-top:26px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
 .hint{font-size:14px;color:var(--mute);margin-top:10px}
@@ -71,10 +69,10 @@ textarea{width:100%;font:17px/1.45 Outfit,system-ui,sans-serif;border:1.5px soli
 .mine{border-left:4px solid var(--or);padding:4px 0 4px 14px;margin:0 0 22px;color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .cta{background:var(--ink);color:#fff}
-input.name{width:100%;font:17px Outfit,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;color:var(--ink);margin-bottom:16px}
+input.name{width:100%;font:17px -apple-system,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;color:var(--ink);margin-bottom:16px}
 .priv{font-size:14px;color:var(--mute);background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 20px}
 .trap{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
-.sent{font-size:14px;font-weight:600;margin:0 0 14px}.sent.ok{color:#1f7a4d}.sent.wait{color:var(--mute)}
+.sent{font-size:14px;font-weight:600;margin:0 0 14px}.sent.ok{color:#1f7a4d}.sent.wait{color:var(--mute)}.sent.fail{color:#b4540a}.sent .retry{min-height:34px;padding:0 14px;font-size:14px;margin-left:10px;background:#fff;color:#b4540a;border:1.5px solid #b4540a}
 .note{font-size:13px;color:var(--mute);margin-top:28px;max-width:72ch}
 .note a{color:var(--or)}
 @media(max-width:600px){body.go .lede,body.go .brand{display:none}body.go .top{margin-bottom:14px}.tile{border-radius:12px}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.yes,.no{flex:1}}
@@ -119,10 +117,10 @@ input.name{width:100%;font:17px Outfit,system-ui,sans-serif;border:1.5px solid v
   <section class="card hide" id="share" aria-live="polite">
     <p class="area">Almost there</p>
     <p class="q" style="min-height:0">Share your answers with Tarek?</p>
-    <p class="priv">Your answers go to Tarek Omran only, so he can shape Tuesday's session around the group. Åbo Akademi and your employer see only the group average, never your answers. Answers are stored in Google Workspace and deleted by 31 March 2027. To delete yours sooner, send your reference code to consult@tarekomran.com. Please don't name colleagues or customers in the text boxes.</p>
+    <p class="priv">Your answers go to Tarek Omran only, so he can shape the session around the group. Åbo Akademi and your employer see only the group average and how the group spreads across the four levels, never your answers. Answers are stored in Google Workspace and deleted by 31 March 2027. To delete yours sooner, send your reference code to consult@tarekomran.com. Please don't name colleagues or customers in the text boxes.</p>
     <label class="l" for="fname">First name <span style="font-weight:400;color:var(--mute)">(optional, only Tarek sees it)</span></label>
-    <input class="name" id="fname" maxlength="40" autocomplete="given-name">
-    <div class="trap" aria-hidden="true"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
+    <input class="name" id="fname" maxlength="40" autocomplete="off">
+    <div class="trap" aria-hidden="true"><label>Leave empty <input id="hp_check" name="hp_check" tabindex="-1" autocomplete="off"></label></div>
     <div class="btns">
       <button class="yes" id="bShare">Share with Tarek and see my result</button>
       <button class="no" id="bSkip">See my result without sharing</button>
@@ -136,7 +134,6 @@ input.name{width:100%;font:17px Outfit,system-ui,sans-serif;border:1.5px solid v
     <p class="score" id="score"></p>
     <p class="sent hide" id="sent"></p>
     <p id="tierText"></p>
-    <p style="color:var(--mute)">Most experienced leaders land in Under way. The session is built for that.</p>
     <div class="ladder" id="ladder"></div>
     <div class="two">
       <div><h3 id="bestH"></h3><p id="bestP"></p></div>
@@ -144,9 +141,9 @@ input.name{width:100%;font:17px Outfit,system-ui,sans-serif;border:1.5px solid v
     </div>
     <div class="promise" id="promise"></div>
     <p class="mine hide" id="mine"></p>
-    <label class="l" for="one">What's the one thing you want to get out of Tuesday?</label>
+    <label class="l" for="one">What's the one thing you want to get out of the session?</label>
     <textarea id="one" placeholder="Write it down now. We'll come back to it at the end of the afternoon." ></textarea>
-    <div class="row" style="margin:10px 0 22px"><button class="no" id="bWish">Save for Tuesday</button><span class="sent hide" id="wishMsg" style="margin:0"></span></div>
+    <div class="row" style="margin:10px 0 22px"><button class="no" id="bWish">Save for the session</button><span class="sent hide" id="wishMsg" style="margin:0"></span></div>
     <div class="row">
       <button class="no" id="bCopy">Copy my result</button>
       <button class="ghost" id="bAgain">Start again</button>
@@ -170,7 +167,7 @@ const A = [
   {k:"I", n:"Insight", tip:"Before your next talk with your boss, write down two things: what they worry about most, and what you want them to say yes to."},
   {k:"T", n:"Translation", tip:"Explain your diploma project to someone at home in one sentence. If they ask \"what does that mean?\", make it simpler and try again."},
   {k:"C", n:"Captivate", tip:"Find one real moment from work that shows the problem you want to fix. Tell it in under a minute, then give your one number."},
-  {k:"H", n:"Humanize", tip:"This week, ask two people who will be affected by your idea what worries them. Use their words when you present."}
+  {k:"H", n:"Humanise", tip:"This week, ask two people who will be affected by your idea what worries them. Use their words when you present."}
 ];
 // [area, statement]. Every "Yes" is the good answer.
 const Q = [
@@ -186,7 +183,7 @@ const Q = [
   [3,"I plan my first sentence so people want to hear more."],
   [3,"I tell a short, real story from work to make my point."],
   [3,"I use one number that shows why my idea matters."],
-  [4,"I am honest about the risks of my idea."],
+  [4,"I name the risks of my idea openly."],
   [4,"When someone says no, I ask a question before I answer."],
   [4,"Before I present, I ask the people who will do the work what they think."]
 ];
@@ -200,8 +197,11 @@ const N = Q.length, PER = 3;
 const SCORECARD = "pitch-shipping", VERSION = "2026-12-13";
 const ENDPOINT = location.hostname === "localhost" ? "/mock" : "https://script.google.com/macros/s/AKfycbxE3dDZr6O8pGPf8sHQrhwQ3quIv71pxq9aKNurulFO1vfJv5rvuDgygDxoaT1jVx8w/exec";
 const COHORT = new URLSearchParams(location.search).get("c") || "abo-2026-12";
-const SID = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).toLowerCase();
-const REF = SID.replace(/-/g, "").slice(0, 6).toUpperCase();
+// One ID per browser tab, so "Start again" updates the same row instead of adding a second one.
+const SID = (()=>{ let v; try { v = sessionStorage.getItem("pitchSid"); } catch(e){}
+  if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).toLowerCase(); try { sessionStorage.setItem("pitchSid", v); } catch(e){} }
+  return v; })();
+const REF = "P" + SID.replace(/-/g, "").slice(0, 6).toUpperCase();  // starts with a letter so Sheets never turns it into a number
 const STARTED = new Date().toISOString();
 let consent = "no";
 // Unsent payloads wait in this browser and retry, so a weak signal never loses answers.
@@ -218,15 +218,31 @@ async function flush(){
   for (const d of b){ try { await post(d); } catch(e){ left.push(d); } }
   saveBox(left); return left.length === 0;
 }
+// Shows "Sending...", then OK or a warning with Try again. While the page is open,
+// unsent answers retry every 15 s and as soon as the phone is back online.
+const waiting = [];
+async function attempt(el, okText){
+  el.className = "sent wait"; el.textContent = "Sending...";
+  if (await flush()){ el.className = "sent ok"; el.textContent = okText; return true; }
+  el.className = "sent fail"; el.textContent = "Not sent yet. No connection? It keeps trying while this page is open.";
+  const b = document.createElement("button"); b.className = "retry"; b.textContent = "Try again";
+  b.addEventListener("click", () => attempt(el, okText)); el.append(b);
+  return false;
+}
 async function send(data, el, okText){
   saveBox(box().concat([data]));
-  el.classList.remove("hide","ok"); el.classList.add("wait"); el.textContent = "Sending...";
-  for (let t = 0; t < 3; t++){
-    if (await flush()){ el.classList.replace("wait","ok"); el.textContent = okText; return; }
+  const me = [el, okText]; waiting.push(me);
+  for (let t = 0; t < 3 && waiting.includes(me); t++){
+    if (await attempt(el, okText)){ waiting.splice(waiting.indexOf(me), 1); return; }
     await new Promise(r => setTimeout(r, 1500 * (t + 1)));
   }
-  el.textContent = "Not sent yet. It will retry next time you open this page.";
 }
+async function retryAll(){
+  if (!waiting.length && !box().length) return;
+  if (await flush()) waiting.splice(0).forEach(([el, okText]) => { el.className = "sent ok"; el.textContent = okText; });
+}
+setInterval(retryAll, 15000);
+window.addEventListener("online", retryAll);
 flush();
 const $ = id => document.getElementById(id);
 let ans = [], raw = [], i = 0, role = -1, summary = () => "";
@@ -266,7 +282,8 @@ function show(){
   $("hint").textContent = sit ? "Pick what you would most likely do, not the textbook answer." : "Keys: Y for yes, N for not yet.";
   if (sit) $("opts").innerHTML = q[2].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("");
 }
-function answer(v){ if (i>=N) return; ans[i]=v; i++; show(); }
+let lastTap = 0;
+function answer(v){ const now = Date.now(); if (i>=N || now - lastTap < 350) return; lastTap = now; ans[i]=v; i++; show(); } // a quick double tap must not skip the next question
 $("opts").addEventListener("click", e=>{ const b=e.target.closest(".opt"); if(!b) return; raw[i] = "abcd"[+b.dataset.j]; answer(+b.dataset.j===Q[i][3]); });
 function askShare(){
   $("ask").classList.add("hide"); $("share").classList.remove("hide"); $("count").textContent = "Done";
@@ -289,19 +306,19 @@ function result(){
   const even = best[0] === work[0];
   $("bestH").textContent = even ? "Even across all five ("+best[0]+" of "+PER+" each)" : "Strongest: "+A[best[1]].n+" ("+best[0]+" of "+PER+")";
   $("bestP").textContent = even ? "No area stands out, so start with the one below." : "Use it on purpose: let it carry the weaker parts of your case.";
-  $("workH").textContent = "Your focus on Tuesday: "+A[work[1]].n+" ("+work[0]+" of "+PER+")";
+  $("workH").textContent = "Your focus in the session: "+A[work[1]].n+" ("+work[0]+" of "+PER+")";
   $("workP").textContent = work[0]===PER ? "Every area is full. Bring your hardest question to the session." : A[work[1]].tip;
   $("promise").innerHTML = "";
   const b=document.createElement("b"); b.textContent="For you as "+R[role].n+": "; $("promise").append(b, R[role].p);
   const mine = $("yes").value.trim();
   $("mine").classList.toggle("hide", !mine);
-  $("mine").textContent = mine ? "Your sentence today: “"+mine+"” On Tuesday you'll rewrite it and compare." : "";
+  $("mine").textContent = mine ? "Your sentence today: “"+mine+"” In the session you'll rewrite it and compare." : "";
   if (consent === "yes") sendResult(s, tot, tr, best, work, mine);
-  summary = () => "PITCH readiness check: "+tr.n+", "+tot+"/"+N+" ("+R[role].n+"). "+A.map((a,j)=>a.n+" "+s[j]+"/"+PER).join(", ")+"."+(mine?" My yes: "+mine:"")+($("one").value.trim()?" One thing I want from Tuesday: "+$("one").value.trim():"");
+  summary = () => "PITCH readiness check (ref "+REF+"): "+tr.n+", "+tot+"/"+N+" ("+R[role].n+"). "+A.map((a,j)=>a.n+" "+s[j]+"/"+PER).join(", ")+"."+(mine?" My yes: "+mine:"")+($("one").value.trim()?" One thing I want from the session: "+$("one").value.trim():"");
 }
 function sendResult(s, tot, tr, best, work, mine){
   const d = {action:"submit", scorecard_id:SCORECARD, scorecard_version:VERSION, cohort:COHORT, submission_id:SID, ref_code:REF,
-    website:$("website").value, consent_share:"yes", consent_text_version:"2026-12-11", is_test: COHORT === "test" ? "yes" : "no",
+    website:$("hp_check").value, consent_share:"yes", consent_text_version:"2026-12-11", is_test: COHORT === "test" ? "yes" : "no",
     started_at:STARTED, duration_sec:Math.round((Date.now() - Date.parse(STARTED)) / 1000),
     first_name:$("fname").value.trim(), role:R[role].n, yes_goal:mine,
     total:tot, band:tr.n, strongest:A[best[1]].n, weakest:A[work[1]].n};
@@ -321,7 +338,7 @@ $("bBack").addEventListener("click",()=>{
   if(i>0){ i--; ans.length=i; show(); }
   else { document.body.classList.remove("go"); $("ask").classList.add("hide"); $("intro").classList.remove("hide"); $("count").textContent="Start"; paint(); }
 });
-$("bAgain").addEventListener("click",()=>{ location.reload(); return; ans=[]; i=0; $("res").classList.add("hide"); $("intro").classList.remove("hide"); $("count").textContent="Start"; paint(); $("prog").style.width="0"; });
+$("bAgain").addEventListener("click",()=>location.reload());
 $("bCopy").addEventListener("click", async e=>{
   const b=e.currentTarget;
   try{ await navigator.clipboard.writeText(summary()); b.textContent="Copied"; }catch(err){ b.textContent="Copy failed"; }
