@@ -76,6 +76,12 @@ input[aria-invalid=true]{border-color:var(--err)}
 textarea{resize:vertical;min-height:72px}
 .err{color:var(--err);font-size:15px;font-weight:600;margin:calc(-1*var(--s2)) 0 var(--s4)}
 .err:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0 var(--s3)}
+.chip{min-height:44px;padding:0 var(--s4);font-size:15px;font-weight:500;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}
+.chip[aria-pressed=true]{background:var(--accS);box-shadow:inset 0 0 0 1.5px var(--acc);color:var(--ink)}
+.chip[aria-pressed=true]::before{content:"\2713\00a0";color:var(--accT);font-weight:700}
+.nudge{color:var(--mute);font-size:15px;margin:var(--s2) 0 0}
+.wish .btns{margin-top:var(--s3)}
 .hint{font-size:13px;color:var(--mute);margin:14px 0 0}
 @media(hover:none){.hint{display:none}}
 .hide{display:none!important}
@@ -135,8 +141,10 @@ body.det .top{margin-bottom:var(--s4)}
     <input class="name" id="ini" maxlength="10" autocomplete="off" autocapitalize="characters" placeholder="A.S." required aria-describedby="iniHelp iniErr">
     <p class="err" id="iniErr" aria-live="polite"></p>
     <label class="l" for="one">What's the one thing you want to get out of the session? If you could pick one skill to develop, what would it be?</label>
-    <p class="help" id="oneHelp">Write it down. We'll come back to that.</p>
-    <textarea id="one" aria-describedby="oneHelp"></textarea>
+    <p class="help" id="oneHelp">Tarek will plan Tuesday around your answers. Write it down. We'll come back to that.</p>
+    <div class="chips" role="group" aria-label="Skills to pick, as many as you like"></div>
+    <textarea id="one" aria-describedby="oneHelp" placeholder="Or in your own words..."></textarea>
+    <p class="nudge hide" id="oneNudge" aria-live="polite">Even one word helps Tarek plan the session.</p>
     <div class="btns" style="margin-top:var(--s4)"><button class="primary" id="bStart">Start the questions</button></div>
     <button class="secondary back" id="bBack0">&larr; Back</button>
   </section>
@@ -169,6 +177,13 @@ body.det .top{margin-bottom:var(--s4)}
     <p class="sent hide" id="sent" role="status"></p>
     <p id="tierText"></p>
     <div class="focus"><h3 id="workH"></h3><p id="workP"></p><ul id="workL"></ul></div>
+    <div class="focus wish hide" id="wishCard">
+      <h3 id="wishQ">One more thing: what would you most like to get better at on Tuesday?</h3>
+      <div class="chips" role="group" aria-labelledby="wishQ"></div>
+      <textarea id="one2" aria-labelledby="wishQ" placeholder="Or in your own words..."></textarea>
+      <div class="btns"><button class="primary" id="bWish">Send to Tarek</button></div>
+      <p class="sent hide" id="wishSent" role="status"></p>
+    </div>
     <p class="keep">Keep this page open. We'll look at the room's result together.</p>
     <button class="secondary" id="bChange">Change my answers</button>
   </section>
@@ -266,11 +281,12 @@ flush();
 const $ = id => document.getElementById(id);
 // Progress lives in this tab, so a phone that sleeps or reloads picks up where it was.
 const SAVE = "pitchState";
-let st = {ans:[], i:0, role:-1, ini:"", one:"", stage:"welcome", started:new Date().toISOString(), sent:false};
+let st = {ans:[], i:0, role:-1, ini:"", one:"", chips:[], card:false, stage:"welcome", started:new Date().toISOString(), sent:false};
 try { Object.assign(st, JSON.parse(sessionStorage.getItem(SAVE) || "{}")); } catch(e){}
 const STAGES = ["welcome","intro","ask","share","res"];
 if (!STAGES.includes(st.stage)) st.stage = "welcome";   // older or odd saved state: start at the welcome
 if (!Array.isArray(st.ans)) st.ans = [];
+if (!Array.isArray(st.chips)) st.chips = [];   // saved before the skill chips existed
 function keep(){ try { sessionStorage.setItem(SAVE, JSON.stringify(st)); } catch(e){} }
 
 $("board").innerHTML = A.map((a,j)=>`<div class="tile" id="t${j}"><div class="fill"></div><b>${a.k}</b><small><span class="nm">${a.n} </span><span class="sc" id="sc${j}"></span></small></div>`).join("");
@@ -281,10 +297,29 @@ $("roles").addEventListener("click", e=>{
 });
 function paintRoles(){ document.querySelectorAll(".role").forEach(x=>{ const on = +x.dataset.j===st.role; x.classList.toggle("pick", on); x.setAttribute("aria-pressed", on); }); }
 $("ini").addEventListener("input", ()=>{ st.ini = $("ini").value.trim(); if (st.ini){ $("iniErr").textContent = ""; $("ini").removeAttribute("aria-invalid"); } keep(); });
-$("one").addEventListener("input", ()=>{ st.one = $("one").value.trim(); keep(); });
+// The wish: tap any skills, or write your own; both go into session_wish.
+const SKILLS = ["Opening strong","Telling a story","Being short and clear","Voice and body language","Using numbers","Handling pushback"];
+const wish = () => [st.chips.join("; "), st.one].filter(Boolean).join(" | ");
+document.querySelectorAll(".chips").forEach(g=>{
+  g.innerHTML = SKILLS.map(k=>`<button class="chip" type="button" data-k="${k}">${k}</button>`).join("");
+  g.addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if (!b) return;
+    const k = b.dataset.k;
+    st.chips = st.chips.includes(k) ? st.chips.filter(x=>x!==k) : SKILLS.filter(x=>x===k || st.chips.includes(x));
+    keep(); paintWish();
+  });
+});
+function paintWish(){
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed", st.chips.includes(b.dataset.k)));
+  ["one","one2"].forEach(id=>{ if (document.activeElement!==$(id)) $(id).value = st.one; });
+  if (wish()){ $("oneNudge").classList.add("hide"); $("bStart").textContent = "Start the questions"; }
+}
+["one","one2"].forEach(id=>$(id).addEventListener("input", ()=>{ st.one = $(id).value.trim(); keep(); paintWish(); }));
+let nudged = false;   // one soft reminder, then a second tap goes through
 $("bStart").addEventListener("click", ()=>{
   if (st.role < 0){ $("roleErr").textContent = "Choose the one closest to your work."; $("roleQ").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); return; }
   if (!st.ini){ $("iniErr").textContent = "Add your initials first."; $("ini").setAttribute("aria-invalid","true"); $("ini").focus(); return; }
+  if (!wish() && !nudged){ nudged = true; $("oneNudge").classList.remove("hide"); $("bStart").textContent = "Start anyway"; return; }
   go("ask");
 });
 
@@ -350,38 +385,48 @@ $("bBack0").addEventListener("click", ()=>go("welcome"));
 $("bShare").addEventListener("click", ()=>{ st.sent = false; go("res"); result(); });
 $("bChange").addEventListener("click", ()=>{ st.i = N-1; go("ask"); });
 function tierOf(n){ return T.filter(t=>n>=t.min).pop(); }
-function result(){
+function calc(){
   const s = per(), tot = s.reduce((a,b)=>a+b,0), tr = tierOf(tot);
+  const order = s.map((v,j)=>[v,j]);
+  return [s, tot, tr, order.slice().sort((a,b)=>b[0]-a[0]||a[1]-b[1])[0], order.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0]];
+}
+function result(){
+  const [s, tot, tr, best, work] = calc();
   $("tier").textContent = tr.n;
   $("score").textContent = tot+" of "+N;
   $("tierText").textContent = tr.t;
-  const order = s.map((v,j)=>[v,j]);
-  const best = order.slice().sort((a,b)=>b[0]-a[0]||a[1]-b[1])[0];
-  const work = order.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0];
   $("workH").textContent = work[0]===PER ? "Every area is full" : "Your focus: "+A[work[1]].n;
   const tip = work[0]===PER ? ["Bring your hardest question to the session."] : A[work[1]].tip;
   $("workP").textContent = tip[0];
   $("workL").innerHTML = tip.slice(1).map(x=>"<li>"+x+"</li>").join("");
+  if (!wish()) st.card = true;   // second chance only for people who left the wish empty
+  $("wishCard").classList.toggle("hide", !st.card);
   paint();
   if (!st.sent){ st.sent = true; keep(); sendResult(s, tot, tr, best, work); }
 }
-function sendResult(s, tot, tr, best, work){
+function sendResult(s, tot, tr, best, work, el = $("sent"), ok = "Sent to Tarek."){
   const d = {action:"submit", scorecard_id:SCORECARD, scorecard_version:VERSION, cohort:COHORT, submission_id:SID,
     website:$("hp_check").value, consent_share:"yes", consent_text_version:"2026-12-14", is_test: COHORT === "test" ? "yes" : "no",
     started_at:st.started, duration_sec:Math.round((Date.now() - Date.parse(st.started)) / 1000),
-    initials:st.ini, role:R[st.role].n, session_wish:st.one,
+    initials:st.ini, role:R[st.role].n, session_wish:wish(),
     total:tot, band:tr.n, strongest:A[best[1]].n, weakest:A[work[1]].n};
   A.forEach((a,j)=>{ d["score_"+a.k] = s[j]; });
   Q.forEach((q,j)=>{ const k = String(j+1).padStart(2,"0"); d["q"+k] = st.ans[j] ? "yes" : "no"; d["p"+k] = st.ans[j] ? 1 : 0; });
-  send(d, $("sent"), "Sent to Tarek.");
+  send(d, el, ok);
 }
+// Same submission_id, so the backend updates the existing row.
+$("bWish").addEventListener("click", ()=>{
+  if (!wish()){ $("one2").focus(); return; }
+  $("wishSent").classList.remove("hide");
+  sendResult(...calc(), $("wishSent"), "Sent to Tarek. Thank you.");
+});
 document.addEventListener("keydown",e=>{
   if (st.stage!=="ask" || /TEXTAREA|INPUT/.test(e.target.tagName)) return;
   if (e.key==="y"||e.key==="Y") answer(true, $("bYes"));
   if (e.key==="n"||e.key==="N") answer(false, $("bNo"));
 });
 // restore after a reload or a sleeping phone
-$("ini").value = st.ini; $("one").value = st.one; paintRoles();
+$("ini").value = st.ini; paintRoles(); paintWish();
 if (st.stage==="res"){ go("res"); result(); } else go(st.stage);
 }
 </script>
